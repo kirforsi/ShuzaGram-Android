@@ -1,5 +1,5 @@
-name: Build ShuzaGram Debug APK
-run-name: ShuzaGram APK build #${{ github.run_number }}
+name: Build DropGram Debug APK
+run-name: DropGram APK build #${{ github.run_number }}
 
 on:
   workflow_dispatch:
@@ -13,6 +13,16 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 180
+    env:
+      APP_PACKAGE: "org.dropgram.web"              # applicationId / package name
+      APP_NAME: "DropGram"                         # app name shown in the launcher
+      SERVER_IPV4: "177.3.208.223"                 # your Telegram server IP
+      SERVER_IPV6: "fe80::91c9:ad67:3da3:4743%20"  # declared but IPv6 connections stay disabled
+      SERVER_PORT: "2398"                          # your Telegram server port
+      # Fingerprint your server sends in resPQ (must match server-side config, it is
+      # NOT derivable from the key). If the app logs "can't find valid server public
+      # key" on connect, set this to the value your server actually sends.
+      RSA_FINGERPRINT: "0x7c28094efda11350"
     steps:
       - name: Checkout ShuzaGram source
         uses: actions/checkout@v4
@@ -317,6 +327,109 @@ jobs:
               impl_cpp.write_text(impl_source)
           PY
 
+      - name: Rebrand to DropGram and point at custom server
+        working-directory: build-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64
+          import os
+          import pathlib
+          import re
+
+          PACKAGE = os.environ["APP_PACKAGE"].strip()
+          APP_NAME = os.environ["APP_NAME"].strip()
+          IPV4 = os.environ["SERVER_IPV4"].strip()
+          IPV6 = os.environ["SERVER_IPV6"].strip()
+          PORT = int(os.environ["SERVER_PORT"].strip())
+          FINGERPRINT = int(os.environ["RSA_FINGERPRINT"].strip(), 16)
+
+          RSA_KEY_BODY = [
+              "MIIBCgKCAQEAwRBimRGOEEa2sy1/gWi6NghKeiDdORt18eoDHiKD1HvJqqkzSiOG",
+              "+FvbI+fRFy7FbOhoUlZyYVXuJMCuAlse20sW9j6SMPudjJwghFosXBK9aB4FVtII",
+              "ZfljcKhlE8aqyC79BX68vDwziKJvMaJKCawurGSmEvjjc0R6wlqNGZmFbo1+B1zV",
+              "mHR6Ji+PX1ArCDUl870Q8Uk4RtAl+xO4qm6Jv/9694RbJw/Kb3/R0nc4vYN4+oUq",
+              "ikgXFyDw7ZLg10fbV6pwV8Grw2P8DI4rLE2lMQ6J0CXAl/3GdI0izHf6RMVc18LX",
+              "RWrn7yD2r+2O3x8LqpBYcpQ3L76s6qDsdQIDAQAB",
+          ]
+          base64.b64decode("".join(RSA_KEY_BODY), validate=True)  # sanity check
+
+          # ---- 1. applicationId / package name ----
+          pkg_hits = 0
+          pkg_re = re.compile(r'''(applicationId\s*=?\s*)(["'])[^"']+\2''')
+          for gradle in pathlib.Path(".").glob("TMessagesProj*/build.gradle"):
+              src = gradle.read_text(encoding="utf-8")
+              new, n = pkg_re.subn(lambda m: m.group(1) + m.group(2) + PACKAGE + m.group(2), src)
+              # drop suffixes (e.g. ".beta") so the final package is exactly APP_PACKAGE
+              new = re.sub(r"(?m)^[ \t]*applicationIdSuffix\b.*$", "", new)
+              if new != src:
+                  gradle.write_text(new, encoding="utf-8")
+              pkg_hits += n
+          if pkg_hits == 0:
+              raise SystemExit("Could not find applicationId in any TMessagesProj*/build.gradle")
+          print(f"applicationId -> {PACKAGE} ({pkg_hits} place(s))")
+
+          # ---- 2. launcher app name ----
+          xml_name = (APP_NAME.replace("&", "&amp;").replace("<", "&lt;")
+                      .replace(">", "&gt;").replace("'", "\\'"))
+          name_re = re.compile(r'(<string\s+name="(?:AppName|AppNameBeta)"[^>]*>)[^<]*(</string>)')
+          name_hits = 0
+          for xml in pathlib.Path(".").glob("TMessagesProj*/src/*/res/values*/*.xml"):
+              src = xml.read_text(encoding="utf-8")
+              new, n = name_re.subn(lambda m: m.group(1) + xml_name + m.group(2), src)
+              if n:
+                  xml.write_text(new, encoding="utf-8")
+                  name_hits += n
+          if name_hits == 0:
+              raise SystemExit("Could not find AppName string resource")
+          print(f"AppName -> {APP_NAME} ({name_hits} place(s))")
+
+          # ---- 3. datacenter address / port ----
+          tgnet = pathlib.Path("TMessagesProj/jni/tgnet")
+          addr_re = re.compile(r'(addAddressAndPort\(\s*)"[^"]*"(\s*,\s*)\d+(\s*,\s*)(\d+)')
+          def addr_sub(m):
+              host = IPV6 if int(m.group(4)) & 1 else IPV4
+              return f'{m.group(1)}"{host}"{m.group(2)}{PORT}{m.group(3)}{m.group(4)}'
+          addr_hits = 0
+          for cpp in tgnet.glob("*.cpp"):
+              src = cpp.read_text(encoding="utf-8")
+              new, n = addr_re.subn(addr_sub, src)
+              if n:
+                  cpp.write_text(new, encoding="utf-8")
+                  addr_hits += n
+          if addr_hits == 0:
+              raise SystemExit("Could not find addAddressAndPort(...) calls in tgnet")
+          print(f"Datacenter addresses -> {IPV4}:{PORT} ({addr_hits} call(s))")
+
+          # ---- 4. RSA public key + fingerprint ----
+          key_lines = ["-----BEGIN RSA PUBLIC KEY-----"] + RSA_KEY_BODY + ["-----END RSA PUBLIC KEY-----"]
+          parts = []
+          for i, line in enumerate(key_lines):
+              tail = "\\n" if i < len(key_lines) - 1 else ""
+              parts.append('        "' + line + tail + '"')
+          key_literal = "\n" + "\n".join(parts) + "\n    "
+          fp_literal = f"0x{FINGERPRINT:016x}ULL"
+
+          fp_re = re.compile(r'(\b\w*[Pp]ublicKeys?\w*Fingerprints?\w*\s*(?:\[\s*\])?\s*=\s*\{)(.*?)(\}\s*;)', re.S)
+          key_re = re.compile(r'(\b\w*[Pp]ublicKeys?\s*(?:\[\s*\])?\s*=\s*\{)(.*?)(\}\s*;)', re.S)
+          key_hits = 0
+          fp_hits = 0
+          for cpp in tgnet.glob("*.cpp"):
+              src = cpp.read_text(encoding="utf-8")
+              new, n_fp = fp_re.subn(lambda m: m.group(1) + " " + fp_literal + " " + m.group(3), src)
+              new, n_key = key_re.subn(lambda m: m.group(1) + key_literal + m.group(3), new)
+              if n_fp or n_key:
+                  cpp.write_text(new, encoding="utf-8")
+                  key_hits += n_key
+                  fp_hits += n_fp
+          if key_hits == 0:
+              raise SystemExit("Could not find the server public key array in tgnet")
+          if fp_hits == 0:
+              raise SystemExit("Could not find the server public key fingerprint array in tgnet")
+          print(f"RSA key replaced ({key_hits}), fingerprint {fp_literal} ({fp_hits})")
+          PY
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -361,7 +474,7 @@ jobs:
         working-directory: build-source
         run: |
           mkdir -p TMessagesProj/config
-          keytool -genkeypair -v -keystore TMessagesProj/config/release.keystore -storepass android -keypass android -alias androidkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=ShuzaGram Debug, OU=CI, O=ShuzaGram, L=Unknown, ST=Unknown, C=US"
+          keytool -genkeypair -v -keystore TMessagesProj/config/release.keystore -storepass android -keypass android -alias androidkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=DropGram Debug, OU=CI, O=DropGram, L=Unknown, ST=Unknown, C=US"
 
       - name: Skip Google Services config for test build
         working-directory: build-source
@@ -376,7 +489,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: ShuzaGram-debug
+          name: DropGram-debug
           path: build-source/TMessagesProj_App/build/outputs/apk/afat/debug/*.apk
           if-no-files-found: error
           retention-days: 14
