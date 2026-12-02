@@ -84,6 +84,24 @@ jobs:
           elif new not in common_source:
               raise SystemExit("Could not apply nested Media3 evaluation path compatibility fix")
 
+          # Several Media3 modules use the AGP 9 built-in Kotlin DSL
+          # (android { kotlin { ... } }), but this project builds with AGP 8, which
+          # has no such extension. Apply the Kotlin Android plugin to those modules.
+          import re as _re
+          kotlin_patched = 0
+          for gradle_file in (media / "libraries").glob("*/build.gradle"):
+              gradle_text = gradle_file.read_text()
+              if not _re.search(r"(?m)^\s*kotlin\s*\{", gradle_text):
+                  continue
+              if "kotlin-android" in gradle_text or "org.jetbrains.kotlin.android" in gradle_text:
+                  continue
+              lib_marker = "apply plugin: 'com.android.library'"
+              if lib_marker not in gradle_text:
+                  raise SystemExit(f"Could not apply Kotlin plugin fix in {gradle_file}")
+              gradle_file.write_text(gradle_text.replace(lib_marker, lib_marker + "\napply plugin: 'kotlin-android'", 1))
+              kotlin_patched += 1
+          print(f"Applied kotlin-android to {kotlin_patched} Media3 module(s)", flush=True)
+
           # This WebRTC snapshot uses the older absl::Nonnull<T> spelling,
           # while current Abseil exposes nullability macros instead.
           nullability = pathlib.Path("TMessagesProj/jni/third_party/absl/absl/base/nullability.h")
