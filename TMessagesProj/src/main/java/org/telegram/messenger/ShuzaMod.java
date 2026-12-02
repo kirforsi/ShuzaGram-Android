@@ -502,7 +502,7 @@ public class ShuzaMod {
             if (brand == null) {
                 brand = java.util.regex.Pattern.compile("(?<![\\w/@.\\-])(Telegram|Телеграмм?)(?![\\w\\-]|\\.(?:org|me|dog|com)\\b)");
             }
-            return brand.matcher(value).replaceAll("ShuzaGram");
+            return brand.matcher(value).replaceAll("DropGram");
         } catch (Throwable e) {
             brandFailed = true;
             return value;

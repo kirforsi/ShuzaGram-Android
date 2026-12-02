@@ -92,7 +92,7 @@ public class ShuzaModCloud {
             if (!observed.add(account)) {
                 return;
             }
-            String marker = "ShuzaGram Mod";
+            String marker = "DropGram Mod";
             NotificationCenter.getInstance(account).addObserver((id, acc, args) -> {
                 if (args.length < 2 || !(args[1] instanceof ArrayList)) {
                     return;
@@ -394,7 +394,7 @@ public class ShuzaModCloud {
             canvas.drawCircle(b.exactCenterX(), b.exactCenterY(), r, fill);
             text.setTextSize(r * 1.3f);
             float y = b.exactCenterY() - (text.descent() + text.ascent()) / 2f;
-            canvas.drawText("S", b.exactCenterX(), y, text);
+            canvas.drawText("D", b.exactCenterX(), y, text);
         }
 
         @Override

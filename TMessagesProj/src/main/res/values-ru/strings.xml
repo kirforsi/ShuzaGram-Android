@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="AppName">ShuzaGram</string>
-    <string name="AppNameBeta">ShuzaGram Beta</string>
+    <string name="AppName">DropGram</string>
+    <string name="AppNameBeta">DropGram Beta</string>
     <string name="LanguageName">Русский</string>
     <string name="English">Английский</string>
     <string name="LanguageNameInEnglish">Russian</string>
@@ -263,7 +263,7 @@
     <string name="RemindTodayAt">\'Отправить сегодня в\' HH:mm</string>
     <string name="RemindDayAt">\'Отправить\' d MMM \'в\' HH:mm</string>
     <string name="RemindDayYearAt">\'Напомнить\' d MMM yyyy \'в\' HH:mm</string>
-    <string name="ShuzaModTitle">ShuzaGram Mod</string>
+    <string name="ShuzaModTitle">DropGram Mod</string>
     <string name="ShuzaModSettingsInfo">Призрак, удалённые сообщения, темы</string>
     <string name="ShuzaModGhostHeader">Режим призрака</string>
     <string name="ShuzaModGhostOnline">Скрывать «в сети»</string>
@@ -278,19 +278,19 @@
     <string name="ShuzaModClearStoreConfirm">С этого устройства будут удалены сохранённые копии удалённых сообщений и старые версии изменённых.</string>
     <string name="ShuzaModCleared">Очищено</string>
     <string name="ShuzaModMessagesInfo">Сохраняется только то, что телефон успел получить. Всё хранится только на этом устройстве.</string>
-    <string name="ShuzaModThemesHeader">Темы ShuzaGram</string>
+    <string name="ShuzaModThemesHeader">Темы DropGram</string>
     <string name="ShuzaModCheckUpdate">Проверить обновления</string>
     <string name="ShuzaModVersion">Версия %1$d</string>
     <string name="ShuzaModDeletedMark">удалено</string>
     <string name="ShuzaModEditHistory">История правок</string>
     <string name="ShuzaModEditCurrent">Сейчас:</string>
     <string name="ShuzaModUpdateTitle">Доступно обновление %1$s</string>
-    <string name="ShuzaModUpdateText">Новая версия ShuzaGram готова к установке.</string>
+    <string name="ShuzaModUpdateText">Новая версия DropGram готова к установке.</string>
     <string name="ShuzaModUpdateInstall">Обновить</string>
     <string name="ShuzaModUpdateLater">Позже</string>
     <string name="ShuzaModUpdateNone">У тебя последняя версия.</string>
     <string name="ShuzaModUpdateError">Не удалось проверить или скачать обновление. Попробуй позже.</string>
-    <string name="ShuzaModUpdateAllow">Разреши ShuzaGram устанавливать приложения и снова нажми «Обновить».</string>
+    <string name="ShuzaModUpdateAllow">Разреши DropGram устанавливать приложения и снова нажми «Обновить».</string>
     <string name="ShuzaModBackgroundHeader">Фон приложения</string>
     <string name="ShuzaModBackgroundPick">Выбрать фото</string>
     <string name="ShuzaModBackgroundChange">Сменить фото</string>
@@ -312,7 +312,7 @@
     <string name="ShuzaModTogetherDays_other">вместе %1$d дней</string>
     <string name="ShuzaModCoupleHiddenShort">скрыто</string>
     <string name="ShuzaModCoupleVisible">Показывать статус всем</string>
-    <string name="ShuzaModCoupleVisibleInfo">Статус и счётчик дней видят все, у кого стоит ShuzaGram. Если скроешь, партнёру придёт сообщение об этом.</string>
+    <string name="ShuzaModCoupleVisibleInfo">Статус и счётчик дней видят все, у кого стоит DropGram. Если скроешь, партнёру придёт сообщение об этом.</string>
     <string name="ShuzaModCoupleHiddenByPartner">Партнёр скрыл статус. Включить его снова может только он.</string>
     <string name="ShuzaModCoupleBreak">Расстаться</string>
     <string name="ShuzaModCoupleBreakConfirm">Статус и счётчик пропадут у обоих, а партнёру придёт сообщение.</string>
@@ -320,16 +320,16 @@
     <string name="ShuzaModCoupleHideConfirm">Статус перестанут видеть все, а партнёру придёт сообщение об этом.</string>
     <string name="ShuzaModCoupleNone">Открой профиль партнёра, нажми ⋮ и выбери «Предложить пару». Статус включится, когда он(а) примет. Предложения тебе появляются окном и остаются здесь, пока не ответишь.</string>
     <string name="ShuzaModCoupleOffer">Предложить пару 💞</string>
-    <string name="ShuzaModCoupleOfferText">%1$s получит приглашение. Когда примет, все, у кого стоит ShuzaGram, увидят, что вы пара и сколько дней вместе.</string>
+    <string name="ShuzaModCoupleOfferText">%1$s получит приглашение. Когда примет, все, у кого стоит DropGram, увидят, что вы пара и сколько дней вместе.</string>
     <string name="ShuzaModCoupleSend">Отправить</string>
     <string name="ShuzaModCoupleSent">Приглашение отправлено</string>
-    <string name="ShuzaModCoupleInviteMessage">💞 Я пригласил(а) тебя стать парой в ShuzaGram Mod. Открой ShuzaGram, чтобы принять.</string>
+    <string name="ShuzaModCoupleInviteMessage">💞 Я пригласил(а) тебя стать парой в DropGram Mod. Открой DropGram, чтобы принять.</string>
     <string name="ShuzaModCoupleInviteTitle">Приглашение в пару 💞</string>
-    <string name="ShuzaModCoupleInviteText">%1$s предлагает стать парой. Все, у кого стоит ShuzaGram, увидят ваш статус и сколько дней вы вместе.</string>
+    <string name="ShuzaModCoupleInviteText">%1$s предлагает стать парой. Все, у кого стоит DropGram, увидят ваш статус и сколько дней вы вместе.</string>
     <string name="ShuzaModCoupleAccept">Принять</string>
     <string name="ShuzaModCoupleDecline">Отклонить</string>
-    <string name="ShuzaModCoupleHiddenMessage">💔 Я скрыл(а) наш статус пары в ShuzaGram.</string>
-    <string name="ShuzaModCoupleBrokeMessage">💔 Я завершил(а) нашу пару в ShuzaGram.</string>
+    <string name="ShuzaModCoupleHiddenMessage">💔 Я скрыл(а) наш статус пары в DropGram.</string>
+    <string name="ShuzaModCoupleBrokeMessage">💔 Я завершил(а) нашу пару в DropGram.</string>
     <string name="ShuzaModCoupleIgnore">Игнорировать</string>
     <string name="ShuzaModCoupleInviteShort">предлагает пару</string>
     <string name="ShuzaModCoupleIgnoredHeader">Игнорируемые</string>
@@ -352,11 +352,11 @@
     <string name="ShuzaModGhostOff">Выключен</string>
     <string name="ShuzaModGhostOn">Включено: %1$d из %2$d</string>
     <string name="ShuzaModGlassToggle">Свой фон во всём приложении</string>
-    <string name="ShuzaModGlassInfo">По умолчанию используется стандартный фон Telegram. Включи, если хочешь полупрозрачные экраны поверх своего или фирменного фона ShuzaGram.</string>
+    <string name="ShuzaModGlassInfo">По умолчанию используется стандартный фон Telegram. Включи, если хочешь полупрозрачные экраны поверх своего или фирменного фона DropGram.</string>
     <string name="ShuzaModGlassOpacity">Плотность панелей</string>
-    <string name="ShuzaModBackgroundDefault">Вернуть фон ShuzaGram</string>
+    <string name="ShuzaModBackgroundDefault">Вернуть фон DropGram</string>
     <string name="ShuzaModThemesInfo">Темы сочетаются с эффектом стекла.</string>
-    <string name="ShuzaModBannerInfo">Эту картинку в шапке твоего профиля видят все, у кого стоит ShuzaGram. Она обрезается до широкого кадра 16:9.</string>
+    <string name="ShuzaModBannerInfo">Эту картинку в шапке твоего профиля видят все, у кого стоит DropGram. Она обрезается до широкого кадра 16:9.</string>
     <string name="ShuzaModBannerUploading">Загружаю…</string>
     <string name="ShuzaModBannerChange">Сменить баннер</string>
     <string name="ShuzaModBannerPick">Выбрать баннер</string>
@@ -364,7 +364,7 @@
     <string name="ShuzaModBannerDone">Баннер обновлён</string>
     <string name="ShuzaModCoupleInvitesHeader">Предложения пары</string>
     <string name="ShuzaModKeepAliveChannel">Фоновое соединение</string>
-    <string name="ShuzaModKeepAliveTitle">ShuzaGram работает</string>
+    <string name="ShuzaModKeepAliveTitle">DropGram работает</string>
     <string name="ShuzaModKeepAliveText">Держит соединение, чтобы сообщения приходили вовремя</string>
     <string name="ShuzaModReadSecretly">Прочитать тайно</string>
     <string name="ShuzaModCallConfirm">Позвонить?</string>
@@ -398,11 +398,11 @@
     <string name="ShuzaModLookRestart">Перезапустить, чтобы применить шрифт</string>
     <string name="ShuzaModLookFontInfo">Шрифт применяется к сообщениям, списку чатов и заголовкам.</string>
     <string name="ShuzaModLookIcons">Иконка приложения</string>
-    <string name="ShuzaModLookIconsInfo">Шесть иконок ShuzaGram: стандартная, золото, аква, закат, рубин и ночь.</string>
+    <string name="ShuzaModLookIconsInfo">Шесть иконок DropGram: стандартная, золото, аква, закат, рубин и ночь.</string>
     <string name="ShuzaModKeepAlive">Надёжные уведомления</string>
     <string name="ShuzaModConfirmCalls">Спрашивать перед звонком</string>
-    <string name="ShuzaModBadges">Значок ShuzaGram у имён</string>
-    <string name="ShuzaModOtherInfo">Надёжные уведомления держат фоновое соединение и показывают тихое уведомление в шторке. Значок отмечает тех, кто пользуется ShuzaGram.</string>
+    <string name="ShuzaModBadges">Значок DropGram у имён</string>
+    <string name="ShuzaModOtherInfo">Надёжные уведомления держат фоновое соединение и показывают тихое уведомление в шторке. Значок отмечает тех, кто пользуется DropGram.</string>
     <string name="ShuzaModBackupHeader">Резервная копия</string>
     <string name="ShuzaModBackupExport">Сохранить настройки мода в файл</string>
     <string name="ShuzaModBackupImport">Восстановить настройки мода из файла</string>
@@ -424,6 +424,6 @@
     <string name="ShuzaModPluginWarning">Плагины работают с полным доступом к твоему аккаунту. Ставь только те, которым доверяешь.</string>
     <string name="ShuzaModLiquidGlass">Жидкое стекло</string>
     <string name="ShuzaModLiquidGlassInfo">Матовое размытое стекло с бликом преломления на сообщениях, шапках, панелях и кнопках поверх стандартных обоев Telegram (отключается в чатах с кастомной темой или узорными обоями).</string>
-    <string name="ShuzaModRestartApply">Перезапустить ShuzaGram, чтобы применить изменение?</string>
+    <string name="ShuzaModRestartApply">Перезапустить DropGram, чтобы применить изменение?</string>
     <string name="ShuzaModRestartButton">Перезапустить</string>
 </resources>
