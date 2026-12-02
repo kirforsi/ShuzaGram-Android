@@ -35,7 +35,7 @@ public class MessageDrawable extends Drawable {
     private int currentBackgroundHeight;
     public Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private Paint selectedPaint;
-    // ShuzaGram Mod liquid-glass bubble overlay (unit-space shaders cached once, positioned via matrix).
+    // DropGram liquid-glass bubble overlay (unit-space shaders cached once, positioned via matrix).
     private Paint shuzaTintPaint, shuzaRimPaint, shuzaGlossPaint;
     private LinearGradient shuzaRimShader, shuzaGlossShader;
     private final Matrix shuzaRimMatrix = new Matrix();

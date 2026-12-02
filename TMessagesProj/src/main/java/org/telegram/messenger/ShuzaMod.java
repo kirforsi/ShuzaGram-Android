@@ -20,7 +20,7 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
-// ShuzaGram Mod settings and local store: ghost mode filters outgoing requests,
+// DropGram settings and local store: ghost mode filters outgoing requests,
 // deleted messages and edit history are kept in a separate database so the
 // Telegram cache itself stays untouched.
 public class ShuzaMod {
@@ -103,7 +103,7 @@ public class ShuzaMod {
         return false;
     }
 
-    // Glass: a blurred photo (or the built-in ShuzaGram gradient) is the window
+    // Glass: a blurred photo (or the built-in DropGram gradient) is the window
     // background of the whole app, and the main surface colors get transparency,
     // so every screen looks like frosted glass over it.
 
@@ -487,7 +487,7 @@ public class ShuzaMod {
         }
     }
 
-    // Shows the app as ShuzaGram everywhere in the interface: local strings and
+    // Shows the app as DropGram everywhere in the interface: local strings and
     // language packs downloaded from Telegram. Links and domains stay as they are.
     // Android's \\w already matches Cyrillic, so no extra flags (Android rejects
     // UNICODE_CHARACTER_CLASS). Any failure leaves the text unchanged.
@@ -502,7 +502,7 @@ public class ShuzaMod {
             if (brand == null) {
                 brand = java.util.regex.Pattern.compile("(?<![\\w/@.\\-])(Telegram|Телеграмм?)(?![\\w\\-]|\\.(?:org|me|dog|com)\\b)");
             }
-            return brand.matcher(value).replaceAll("ShuzaGram");
+            return brand.matcher(value).replaceAll("DropGram");
         } catch (Throwable e) {
             brandFailed = true;
             return value;

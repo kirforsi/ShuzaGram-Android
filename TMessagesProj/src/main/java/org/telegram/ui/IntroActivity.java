@@ -248,8 +248,8 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
 
         TextureView textureView = new TextureView(context);
         frameLayout2.addView(textureView, LayoutHelper.createFrame(ICON_WIDTH_DP, ICON_HEIGHT_DP, Gravity.CENTER));
-        // ShuzaGram Mod: the intro animation draws the Telegram logo, so show the
-        // ShuzaGram icon in its place.
+        // DropGram: the intro animation draws the Telegram logo, so show the
+        // DropGram icon in its place.
         textureView.setAlpha(0f);
         android.widget.ImageView shuzaLogo = new android.widget.ImageView(context);
         shuzaLogo.setImageResource(R.mipmap.ic_launcher_round);

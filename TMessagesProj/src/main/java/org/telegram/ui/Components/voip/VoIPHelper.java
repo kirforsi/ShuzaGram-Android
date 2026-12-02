@@ -76,7 +76,7 @@ public class VoIPHelper {
 	private static boolean shuzaCallConfirmed;
 
 	public static void startCall(TLRPC.User user, boolean videoCall, boolean canVideoCall, final Activity activity, TLRPC.UserFull userFull, AccountInstance accountInstance) {
-		// ShuzaGram Mod: ask before calling so a stray tap does not ring anyone.
+		// DropGram: ask before calling so a stray tap does not ring anyone.
 		if (!shuzaCallConfirmed && activity != null && user != null && org.telegram.messenger.ShuzaMod.prefs().getBoolean("confirm_calls", true)) {
 			org.telegram.ui.ActionBar.AlertDialog.Builder builder = new org.telegram.ui.ActionBar.AlertDialog.Builder(activity);
 			builder.setTitle(LocaleController.getString(videoCall ? R.string.ShuzaModCallConfirmVideo : R.string.ShuzaModCallConfirm));

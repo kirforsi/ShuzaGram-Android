@@ -24,7 +24,7 @@ jobs:
       # key" on connect, set this to the value your server actually sends.
       RSA_FINGERPRINT: "0x7c28094efda11350"
     steps:
-      - name: Checkout ShuzaGram source
+      - name: Checkout DropGram source
         uses: actions/checkout@v4
         with:
           repository: shuzq-sh/shuzagram-mod
@@ -53,7 +53,7 @@ jobs:
                   subprocess.run(["git", "clone", "--depth", "1", url, path], check=True)
               if path == "TMessagesProj/jni/tgcalls":
                   # Pin the last tgcalls revision that contains every source
-                  # referenced by this ShuzaGram revision's VoIP CMakeLists.
+                  # referenced by this DropGram revision's VoIP CMakeLists.
                   tgcalls_commit = "5f1c70c59003f41f9f579277cb5a7d61061a0de7"
                   subprocess.run(["git", "-C", path, "fetch", "--depth", "1", "origin", tgcalls_commit], check=True)
                   subprocess.run(["git", "-C", path, "checkout", "--detach", "FETCH_HEAD"], check=True)

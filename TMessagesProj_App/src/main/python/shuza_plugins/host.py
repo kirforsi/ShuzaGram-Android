@@ -1,4 +1,4 @@
-"""ShuzaGram Mod plugin engine entry point. Called once from ApplicationLoaderImpl."""
+"""DropGram plugin engine entry point. Called once from ApplicationLoaderImpl."""
 from java import jclass
 
 _Log = jclass("android.util.Log")

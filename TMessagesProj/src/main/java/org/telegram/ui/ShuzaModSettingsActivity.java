@@ -33,7 +33,7 @@ import java.util.ArrayList;
 
 import static org.telegram.messenger.LocaleController.getString;
 
-// ShuzaGram Mod settings: a hub with one page per feature.
+// DropGram settings: a hub with one page per feature.
 public class ShuzaModSettingsActivity extends UniversalFragment {
 
     private static final int PAGE_HUB = 0, PAGE_GLASS = 1, PAGE_GHOST = 2, PAGE_MESSAGES = 3, PAGE_COUPLE = 4, PAGE_THEMES = 5, PAGE_BANNER = 6, PAGE_LOOK = 7, PAGE_OTHER = 8;
@@ -56,10 +56,10 @@ public class ShuzaModSettingsActivity extends UniversalFragment {
     private static final int REQUEST_BACKGROUND = 2026, REQUEST_BANNER = 2027;
 
     private static final String[][] THEMES = {
-        {"shuza_lilac.attheme", "ShuzaGram Lilac"},
-        {"shuza_mint.attheme", "ShuzaGram Mint"},
-        {"shuza_amoled.attheme", "ShuzaGram AMOLED"},
-        {"shuza_crimson.attheme", "ShuzaGram Crimson"},
+        {"shuza_lilac.attheme", "DropGram Lilac"},
+        {"shuza_mint.attheme", "DropGram Mint"},
+        {"shuza_amoled.attheme", "DropGram AMOLED"},
+        {"shuza_crimson.attheme", "DropGram Crimson"},
     };
 
     private final int page;
@@ -326,7 +326,7 @@ public class ShuzaModSettingsActivity extends UniversalFragment {
                     Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
                     intent.addCategory(Intent.CATEGORY_OPENABLE);
                     intent.setType("application/json");
-                    intent.putExtra(Intent.EXTRA_TITLE, "ShuzaGram-backup.json");
+                    intent.putExtra(Intent.EXTRA_TITLE, "DropGram-backup.json");
                     startActivityForResult(intent, REQUEST_EXPORT);
                 } catch (Exception e) {
                     FileLog.e(e);

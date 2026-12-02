@@ -11,7 +11,7 @@ public class ApplicationLoaderImpl extends ApplicationLoader {
     @Override
     public void onCreate() {
         super.onCreate();
-        // ShuzaGram Mod: start the Python plugin engine off the main thread.
+        // DropGram: start the Python plugin engine off the main thread.
         new Thread(() -> {
             try {
                 if (!com.chaquo.python.Python.isStarted()) {

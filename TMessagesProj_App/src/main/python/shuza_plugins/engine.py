@@ -1,4 +1,4 @@
-"""ShuzaGram plugin engine: loads .plugin files, wires hooks and serves the Java host."""
+"""DropGram plugin engine: loads .plugin files, wires hooks and serves the Java host."""
 import os
 import shutil
 import sys

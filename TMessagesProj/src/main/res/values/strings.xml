@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="AppName">ShuzaGram</string>
-    <string name="AppNameBeta">ShuzaGram Beta</string>
+    <string name="AppName">DropGram</string>
+    <string name="AppNameBeta">DropGram Beta</string>
     <string name="LanguageName">English</string>
     <string name="English">English</string>
     <string name="LanguageNameInEnglish">English</string>
@@ -11548,7 +11548,7 @@
     <string name="CreateManagedBotUsernameBotLimit">This bot already has a Premium username. Remove it before adding another.</string>
     <string name="CreateManagedBotUsernameSuffixMissing">The username must end in %1$s.</string>
     <string name="CreateManagedBotUsernameCheckFailed">Couldn\'t check this username. Please try again.</string>
-    <string name="ShuzaModTitle">ShuzaGram Mod</string>
+    <string name="ShuzaModTitle">DropGram</string>
     <string name="ShuzaModSettingsInfo">Ghost mode, deleted messages, themes</string>
     <string name="ShuzaModGhostHeader">Ghost mode</string>
     <string name="ShuzaModGhostOnline">Hide online status</string>
@@ -11563,19 +11563,19 @@
     <string name="ShuzaModClearStoreConfirm">Saved copies of deleted messages and old versions of edited messages will be removed from this device.</string>
     <string name="ShuzaModCleared">Cleared</string>
     <string name="ShuzaModMessagesInfo">Only messages this device has already received are kept. Everything is stored on this device only.</string>
-    <string name="ShuzaModThemesHeader">ShuzaGram themes</string>
+    <string name="ShuzaModThemesHeader">DropGram themes</string>
     <string name="ShuzaModCheckUpdate">Check for updates</string>
     <string name="ShuzaModVersion">Version %1$d</string>
     <string name="ShuzaModDeletedMark">deleted</string>
     <string name="ShuzaModEditHistory">Edit history</string>
     <string name="ShuzaModEditCurrent">Now:</string>
     <string name="ShuzaModUpdateTitle">Update %1$s is available</string>
-    <string name="ShuzaModUpdateText">A new version of ShuzaGram is ready to install.</string>
+    <string name="ShuzaModUpdateText">A new version of DropGram is ready to install.</string>
     <string name="ShuzaModUpdateInstall">Update</string>
     <string name="ShuzaModUpdateLater">Later</string>
     <string name="ShuzaModUpdateNone">You have the latest version.</string>
     <string name="ShuzaModUpdateError">Could not check or download the update. Try again later.</string>
-    <string name="ShuzaModUpdateAllow">Allow ShuzaGram to install apps, then tap Update again.</string>
+    <string name="ShuzaModUpdateAllow">Allow DropGram to install apps, then tap Update again.</string>
     <string name="ShuzaModBackgroundHeader">App background</string>
     <string name="ShuzaModBackgroundPick">Choose photo</string>
     <string name="ShuzaModBackgroundChange">Change photo</string>
@@ -11597,7 +11597,7 @@
     <string name="ShuzaModTogetherDays_other">together %1$d days</string>
     <string name="ShuzaModCoupleHiddenShort">hidden</string>
     <string name="ShuzaModCoupleVisible">Show status to everyone</string>
-    <string name="ShuzaModCoupleVisibleInfo">Everyone with ShuzaGram sees your status and the days counter. If you hide it, your partner gets a message about it.</string>
+    <string name="ShuzaModCoupleVisibleInfo">Everyone with DropGram sees your status and the days counter. If you hide it, your partner gets a message about it.</string>
     <string name="ShuzaModCoupleHiddenByPartner">Your partner has hidden the status. Only they can show it again.</string>
     <string name="ShuzaModCoupleBreak">End couple</string>
     <string name="ShuzaModCoupleBreakConfirm">The status and counter will disappear for both of you, and your partner will get a message.</string>
@@ -11605,16 +11605,16 @@
     <string name="ShuzaModCoupleHideConfirm">The status will be hidden from everyone, and your partner will get a message about it.</string>
     <string name="ShuzaModCoupleNone">Open your partner\'s profile, tap ⋮ and choose “Offer to be a couple”. The status turns on when they accept.</string>
     <string name="ShuzaModCoupleOffer">Offer to be a couple 💞</string>
-    <string name="ShuzaModCoupleOfferText">%1$s will get an invitation. When they accept, everyone with ShuzaGram will see that you are a couple and how many days you are together.</string>
+    <string name="ShuzaModCoupleOfferText">%1$s will get an invitation. When they accept, everyone with DropGram will see that you are a couple and how many days you are together.</string>
     <string name="ShuzaModCoupleSend">Send</string>
     <string name="ShuzaModCoupleSent">Invitation sent</string>
-    <string name="ShuzaModCoupleInviteMessage">💞 I invited you to be a couple in ShuzaGram Mod. Open ShuzaGram to accept.</string>
+    <string name="ShuzaModCoupleInviteMessage">💞 I invited you to be a couple in DropGram. Open DropGram to accept.</string>
     <string name="ShuzaModCoupleInviteTitle">Couple invitation 💞</string>
-    <string name="ShuzaModCoupleInviteText">%1$s wants to be a couple with you. Everyone with ShuzaGram will see your status and days together.</string>
+    <string name="ShuzaModCoupleInviteText">%1$s wants to be a couple with you. Everyone with DropGram will see your status and days together.</string>
     <string name="ShuzaModCoupleAccept">Accept</string>
     <string name="ShuzaModCoupleDecline">Decline</string>
-    <string name="ShuzaModCoupleHiddenMessage">💔 I hid our couple status in ShuzaGram.</string>
-    <string name="ShuzaModCoupleBrokeMessage">💔 I ended our couple in ShuzaGram.</string>
+    <string name="ShuzaModCoupleHiddenMessage">💔 I hid our couple status in DropGram.</string>
+    <string name="ShuzaModCoupleBrokeMessage">💔 I ended our couple in DropGram.</string>
     <string name="ShuzaModCoupleIgnore">Ignore</string>
     <string name="ShuzaModCoupleInviteShort">wants to be a couple</string>
     <string name="ShuzaModCoupleIgnoredHeader">Ignored</string>
@@ -11637,11 +11637,11 @@
     <string name="ShuzaModGhostOff">Off</string>
     <string name="ShuzaModGhostOn">On: %1$d of %2$d</string>
     <string name="ShuzaModGlassToggle">Custom app-wide background</string>
-    <string name="ShuzaModGlassInfo">Uses standard Telegram backgrounds by default. Enable to make all screens translucent over a custom or ShuzaGram blurred background.</string>
+    <string name="ShuzaModGlassInfo">Uses standard Telegram backgrounds by default. Enable to make all screens translucent over a custom or DropGram blurred background.</string>
     <string name="ShuzaModGlassOpacity">Panel opacity</string>
-    <string name="ShuzaModBackgroundDefault">Use the ShuzaGram background</string>
+    <string name="ShuzaModBackgroundDefault">Use the DropGram background</string>
     <string name="ShuzaModThemesInfo">Themes combine with the glass effect.</string>
-    <string name="ShuzaModBannerInfo">Everyone with ShuzaGram sees this picture at the top of your profile. It is cropped to a wide 16:9 frame.</string>
+    <string name="ShuzaModBannerInfo">Everyone with DropGram sees this picture at the top of your profile. It is cropped to a wide 16:9 frame.</string>
     <string name="ShuzaModBannerUploading">Uploading…</string>
     <string name="ShuzaModBannerChange">Change banner</string>
     <string name="ShuzaModBannerPick">Choose a banner</string>
@@ -11649,7 +11649,7 @@
     <string name="ShuzaModBannerDone">Banner updated</string>
     <string name="ShuzaModCoupleInvitesHeader">Couple invitations</string>
     <string name="ShuzaModKeepAliveChannel">Background connection</string>
-    <string name="ShuzaModKeepAliveTitle">ShuzaGram is running</string>
+    <string name="ShuzaModKeepAliveTitle">DropGram is running</string>
     <string name="ShuzaModKeepAliveText">Keeps the connection so messages arrive on time</string>
     <string name="ShuzaModReadSecretly">Read secretly</string>
     <string name="ShuzaModCallConfirm">Call?</string>
@@ -11683,11 +11683,11 @@
     <string name="ShuzaModLookRestart">Restart to apply the font</string>
     <string name="ShuzaModLookFontInfo">The font is used for messages, the chat list and headings.</string>
     <string name="ShuzaModLookIcons">App icon</string>
-    <string name="ShuzaModLookIconsInfo">Six ShuzaGram icons: default, gold, aqua, sunset, ruby and night.</string>
+    <string name="ShuzaModLookIconsInfo">Six DropGram icons: default, gold, aqua, sunset, ruby and night.</string>
     <string name="ShuzaModKeepAlive">Reliable notifications</string>
     <string name="ShuzaModConfirmCalls">Confirm before calling</string>
-    <string name="ShuzaModBadges">ShuzaGram badge next to names</string>
-    <string name="ShuzaModOtherInfo">Reliable notifications keep a background connection and show a quiet notification in the shade. The badge marks people who use ShuzaGram.</string>
+    <string name="ShuzaModBadges">DropGram badge next to names</string>
+    <string name="ShuzaModOtherInfo">Reliable notifications keep a background connection and show a quiet notification in the shade. The badge marks people who use DropGram.</string>
     <string name="ShuzaModBackupHeader">Backup</string>
     <string name="ShuzaModBackupExport">Save mod settings to a file</string>
     <string name="ShuzaModBackupImport">Restore mod settings from a file</string>
@@ -11709,6 +11709,6 @@
     <string name="ShuzaModPluginWarning">Plugins run with full access to your account. Install only plugins you trust.</string>
     <string name="ShuzaModLiquidGlass">Liquid glass</string>
     <string name="ShuzaModLiquidGlassInfo">Frosted blurred glass with refraction rim on chat bubbles, headers, input bars and floating buttons over standard Telegram wallpapers.</string>
-    <string name="ShuzaModRestartApply">Restart ShuzaGram to apply this change?</string>
+    <string name="ShuzaModRestartApply">Restart DropGram to apply this change?</string>
     <string name="ShuzaModRestartButton">Restart</string>
 </resources>

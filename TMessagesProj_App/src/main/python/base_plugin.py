@@ -1,4 +1,4 @@
-"""exteraGram-compatible plugin base for ShuzaGram Mod.
+"""exteraGram-compatible plugin base for DropGram.
 
 Plugins are single-file Python modules (.plugin) with a class that inherits
 BasePlugin. The engine (shuza_plugins.engine) loads them, wires their hooks
@@ -65,7 +65,7 @@ class MenuItemType:
     MAIN_MENU = "MAIN_MENU"
     CHAT_ACTION_MENU = "CHAT_ACTION_MENU"
     PROFILE_ACTION_MENU = "PROFILE_ACTION_MENU"
-    # ShuzaGram extras
+    # DropGram extras
     SETTINGS_MENU = "SETTINGS_MENU"
     DIALOG_CONTEXT_MENU = "DIALOG_CONTEXT_MENU"
 

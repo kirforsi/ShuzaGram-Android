@@ -1,4 +1,4 @@
-"""Plugin file parsing and module loading for the ShuzaGram plugin engine."""
+"""Plugin file parsing and module loading for the DropGram plugin engine."""
 import ast
 import os
 import re

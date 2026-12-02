@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-// ShuzaGram Mod plugin list, backed by the plugin engine through PluginHost.
+// DropGram plugin list, backed by the plugin engine through PluginHost.
 public class ShuzaPluginsActivity extends UniversalFragment {
 
     private final ArrayList<Map<String, Object>> shown = new ArrayList<>();

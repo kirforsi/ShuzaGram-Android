@@ -7854,7 +7854,7 @@ public class MessagesStorage extends BaseController {
         return ref.get();
     }
 
-    // ShuzaGram Mod: keep the previous text of edited messages. Runs on the
+    // DropGram: keep the previous text of edited messages. Runs on the
     // storage queue before putMessages overwrites the stored copy.
     public void shuzaSaveEditHistory(long dialogId, ArrayList<TLRPC.Message> edited) {
         ShuzaMod.load();

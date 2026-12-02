@@ -399,7 +399,7 @@ public class ConnectionsManager extends BaseController {
         if (org.telegram.messenger.ShuzaMod.filterRequest(object)) {
             return;
         }
-        // ShuzaGram Mod: plugin request hooks (modify or cancel before sending).
+        // DropGram: plugin request hooks (modify or cancel before sending).
         if (org.telegram.messenger.plugins.PluginHost.hasRequestHooks) {
             if (org.telegram.messenger.plugins.PluginHost.preRequest(currentAccount, object) == org.telegram.messenger.plugins.PluginHost.CANCEL) {
                 if (onComplete != null) {

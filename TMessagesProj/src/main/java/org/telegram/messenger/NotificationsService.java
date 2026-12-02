@@ -19,7 +19,7 @@ public class NotificationsService extends Service {
     public void onCreate() {
         super.onCreate();
         ApplicationLoader.postInitApplication();
-        // ShuzaGram Mod: without push services the connection has to stay alive,
+        // DropGram: without push services the connection has to stay alive,
         // which modern Android only allows for a foreground service.
         if (android.os.Build.VERSION.SDK_INT >= 26) {
             try {

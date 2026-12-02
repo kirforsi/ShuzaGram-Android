@@ -197,7 +197,7 @@ android {
 
 apply plugin: 'com.google.gms.google-services'
 
-// ShuzaGram Mod plugins: embedded Python for exteraGram-compatible .plugin files.
+// DropGram plugins: embedded Python for exteraGram-compatible .plugin files.
 chaquopy {
     defaultConfig {
         version = "3.11"

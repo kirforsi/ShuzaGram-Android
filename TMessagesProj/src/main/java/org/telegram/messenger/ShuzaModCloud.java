@@ -18,7 +18,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.concurrent.ConcurrentHashMap;
 
-// ShuzaGram Mod cloud at https://shuzagram.com/mod/api: couples, visible to
+// DropGram cloud at https://shuzagram.com/mod/api: couples, visible to
 // every mod user. A couple appears only after the invited person accepts in
 // their own app; invitations can be ignored per sender.
 public class ShuzaModCloud {
@@ -92,7 +92,7 @@ public class ShuzaModCloud {
             if (!observed.add(account)) {
                 return;
             }
-            String marker = "ShuzaGram Mod";
+            String marker = "DropGram";
             NotificationCenter.getInstance(account).addObserver((id, acc, args) -> {
                 if (args.length < 2 || !(args[1] instanceof ArrayList)) {
                     return;
@@ -168,7 +168,7 @@ public class ShuzaModCloud {
                 }
                 AndroidUtilities.runOnUIThread(() -> {
                     NotificationCenter.getInstance(account).postNotificationName(NotificationCenter.shuzaModCoupleUpdated);
-                    // Names in the chat list pick up the ShuzaGram badge.
+                    // Names in the chat list pick up the DropGram badge.
                     NotificationCenter.getInstance(account).postNotificationName(NotificationCenter.updateInterfaces, MessagesController.UPDATE_MASK_NAME);
                 });
             } catch (Exception e) {
@@ -350,7 +350,7 @@ public class ShuzaModCloud {
         AndroidUtilities.runOnUIThread(() -> SendMessagesHelper.getInstance(account).sendMessage(SendMessagesHelper.SendMessageParams.of(text, partnerId)));
     }
 
-    // --- ShuzaGram badge -----------------------------------------------------------
+    // --- DropGram badge -----------------------------------------------------------
     // A small mark after the names of people who use the mod.
 
     public static boolean isModUser(int account, long userId) {
@@ -375,7 +375,7 @@ public class ShuzaModCloud {
         return sb;
     }
 
-    // Gradient circle with a white S, matching the app icon colors.
+    // Gradient circle with a white D, matching the app icon colors.
     public static class BadgeDrawable extends android.graphics.drawable.Drawable {
         private final android.graphics.Paint fill = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
         private final android.graphics.Paint text = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
@@ -394,7 +394,7 @@ public class ShuzaModCloud {
             canvas.drawCircle(b.exactCenterX(), b.exactCenterY(), r, fill);
             text.setTextSize(r * 1.3f);
             float y = b.exactCenterY() - (text.descent() + text.ascent()) / 2f;
-            canvas.drawText("S", b.exactCenterX(), y, text);
+            canvas.drawText("D", b.exactCenterX(), y, text);
         }
 
         @Override

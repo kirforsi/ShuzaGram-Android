@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="AppName">ShuzaGram</string>
-    <string name="AppNameBeta">ShuzaGram Beta</string>
+    <string name="AppName">DropGram</string>
+    <string name="AppNameBeta">DropGram Beta</string>
     <string name="LanguageName">Deutsch</string>
     <string name="English">Englisch</string>
     <string name="LanguageNameInEnglish">German</string>

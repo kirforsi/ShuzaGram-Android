@@ -4415,7 +4415,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
     }
 
     public void sendMessage(SendMessageParams sendMessageParams) {
-        // ShuzaGram Mod: let plugins modify or cancel the outgoing message.
+        // DropGram: let plugins modify or cancel the outgoing message.
         Object shuzaParams = org.telegram.messenger.plugins.PluginHost.onSendMessage(currentAccount, sendMessageParams);
         if (shuzaParams == org.telegram.messenger.plugins.PluginHost.CANCEL) {
             return;
