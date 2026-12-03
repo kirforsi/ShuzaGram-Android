@@ -27,7 +27,7 @@ jobs:
       - name: Checkout ShuzaGram source
         uses: actions/checkout@v4
         with:
-          repository: shuzq-sh/shuzagram-mod
+          repository: /kirforsi/ShuzaGram-Android
           ref: main
           path: build-source
           fetch-depth: 1
