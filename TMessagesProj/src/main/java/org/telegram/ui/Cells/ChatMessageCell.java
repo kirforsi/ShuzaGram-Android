@@ -131,7 +131,7 @@ import org.telegram.messenger.R;
 import org.telegram.messenger.RichMessageLayout;
 import org.telegram.messenger.SendMessagesHelper;
 import org.telegram.messenger.SharedConfig;
-import org.telegram.messenger.ShuzaMod;
+import org.telegram.messenger.DropMod;
 import org.telegram.messenger.SvgHelper;
 import org.telegram.messenger.TranslateController;
 import org.telegram.messenger.UserConfig;
@@ -18490,8 +18490,8 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         if (currentMessageObject.messageOwner.video_processing_pending) {
             timeString = formatString(R.string.ScheduledTimeApprox, timeString);
         }
-        if (!TextUtils.isEmpty(timeString) && ShuzaMod.isDeleted(currentAccount, messageObject)) {
-            timeString = getString(R.string.ShuzaModDeletedMark) + " " + timeString;
+        if (!TextUtils.isEmpty(timeString) && DropMod.isDeleted(currentAccount, messageObject)) {
+            timeString = getString(R.string.DropModDeletedMark) + " " + timeString;
         }
         if (signString != null) {
             if (messageObject.messageOwner.via_business_bot_id != 0) {

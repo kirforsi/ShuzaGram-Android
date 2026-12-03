@@ -19,20 +19,20 @@ import java.util.List;
 import java.util.Map;
 
 // Renders one plugin's settings rows produced by the engine.
-public class ShuzaPluginSettingsActivity extends UniversalFragment {
+public class DropPluginSettingsActivity extends UniversalFragment {
 
     private final String pluginId;
     private final String title;
     private final ArrayList<Map<String, Object>> rows = new ArrayList<>();
 
-    public ShuzaPluginSettingsActivity(String pluginId, String title) {
+    public DropPluginSettingsActivity(String pluginId, String title) {
         this.pluginId = pluginId;
         this.title = title;
     }
 
     @Override
     protected CharSequence getTitle() {
-        return title != null ? title : LocaleController.getString(R.string.ShuzaModPluginsTitle);
+        return title != null ? title : LocaleController.getString(R.string.DropModPluginsTitle);
     }
 
     private static String str(Map<String, Object> m, String k, String def) {
@@ -91,7 +91,7 @@ public class ShuzaPluginSettingsActivity extends UniversalFragment {
             index++;
         }
         if (rows.isEmpty()) {
-            items.add(UItem.asShadow(LocaleController.getString(R.string.ShuzaModPluginsEmpty)));
+            items.add(UItem.asShadow(LocaleController.getString(R.string.DropModPluginsEmpty)));
         }
     }
 

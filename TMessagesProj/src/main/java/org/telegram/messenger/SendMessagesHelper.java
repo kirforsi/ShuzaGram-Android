@@ -4416,17 +4416,17 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
 
     public void sendMessage(SendMessageParams sendMessageParams) {
         // DropGram: let plugins modify or cancel the outgoing message.
-        Object shuzaParams = org.telegram.messenger.plugins.PluginHost.onSendMessage(currentAccount, sendMessageParams);
-        if (shuzaParams == org.telegram.messenger.plugins.PluginHost.CANCEL) {
+        Object dropParams = org.telegram.messenger.plugins.PluginHost.onSendMessage(currentAccount, sendMessageParams);
+        if (dropParams == org.telegram.messenger.plugins.PluginHost.CANCEL) {
             return;
         }
-        if (shuzaParams instanceof SendMessageParams && shuzaParams != sendMessageParams) {
-            sendMessage((SendMessageParams) shuzaParams);
+        if (dropParams instanceof SendMessageParams && dropParams != sendMessageParams) {
+            sendMessage((SendMessageParams) dropParams);
             return;
         }
         // Ghost mode: send through a short server-side schedule so no "online"
         // or read state leaks when you reply.
-        if (sendMessageParams.scheduleDate == 0 && org.telegram.messenger.ShuzaMod.ghostScheduledSend()
+        if (sendMessageParams.scheduleDate == 0 && org.telegram.messenger.DropMod.ghostScheduledSend()
                 && (sendMessageParams.message != null || sendMessageParams.photo != null || sendMessageParams.document != null)) {
             long peerId = sendMessageParams.peer;
             if (peerId > 0 || (peerId < 0 && !org.telegram.messenger.ChatObject.isChannel(-peerId, currentAccount))) {

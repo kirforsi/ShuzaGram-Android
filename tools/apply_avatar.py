@@ -10,7 +10,7 @@ data = urllib.request.urlopen(src).read() if src.startswith('http') else open(sr
 av = Image.open(io.BytesIO(data)).convert('RGBA')
 side = min(av.size); av = av.crop(((av.width-side)//2, (av.height-side)//2, (av.width+side)//2, (av.height+side)//2))
 RES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'TMessagesProj', 'src', 'main', 'res')
-names = ['shuzagram_foreground'] + [f'shuzaicon_{i}_fg' for i in range(2, 7)]
+names = ['dropgram_foreground'] + [f'dropicon_{i}_fg' for i in range(2, 7)]
 legacy = ['ic_launcher'] + [f'icon_{i}_launcher' for i in range(2, 7)]
 bgs = [(0x0B,0x0D,0x14),(0x05,0x05,0x08),(0x2A,0x0F,0x25),(0x06,0x1E,0x2C),(0x2E,0x07,0x0B),(0x2B,0x20,0x05)]
 fg_sizes = {'mdpi':108,'hdpi':162,'xhdpi':216,'xxhdpi':324,'xxxhdpi':432}

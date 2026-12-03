@@ -1,7 +1,7 @@
 """exteraGram-compatible plugin base for DropGram.
 
 Plugins are single-file Python modules (.plugin) with a class that inherits
-BasePlugin. The engine (shuza_plugins.engine) loads them, wires their hooks
+BasePlugin. The engine (drop_plugins.engine) loads them, wires their hooks
 into Telegram and keeps their settings.
 """
 import json
@@ -204,7 +204,7 @@ class HookFilter:
 
     @staticmethod
     def Condition(condition, object=None):
-        from shuza_plugins.mvel import evaluate
+        from drop_plugins.mvel import evaluate
 
         def check(p):
             ctx = {"param": p, "args": p.args, "thisObject": p.thisObject, "result": _result(p), "object": object}
@@ -560,5 +560,5 @@ class BasePlugin:
 
 
 def _engine():
-    from shuza_plugins import engine
+    from drop_plugins import engine
     return engine

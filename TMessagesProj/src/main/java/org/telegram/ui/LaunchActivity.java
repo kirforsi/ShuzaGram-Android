@@ -439,8 +439,8 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         } catch (Throwable ignore) {
 
         }
-        org.telegram.messenger.ShuzaMod.load();
-        getWindow().setBackgroundDrawable(new org.telegram.messenger.ShuzaMod.GlassDrawable());
+        org.telegram.messenger.DropMod.load();
+        getWindow().setBackgroundDrawable(new org.telegram.messenger.DropMod.GlassDrawable());
         getWindow().setFormat(PixelFormat.OPAQUE);
 
         flagSecureReason = new FlagSecureReason(getWindow(), () -> SharedConfig.passcodeHash.length() > 0 && !SharedConfig.allowScreenCapture);
@@ -6981,8 +6981,8 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
             Theme.checkAutoNightThemeConditions();
         }
         checkWasMutedByAdmin(true);
-        org.telegram.messenger.ShuzaModUpdater.autoCheck(this);
-        org.telegram.messenger.ShuzaModCloud.checkMe(this, currentAccount, false);
+        org.telegram.messenger.DropModUpdater.autoCheck(this);
+        org.telegram.messenger.DropModCloud.checkMe(this, currentAccount, false);
         //FileLog.d("UI resume time = " + (SystemClock.elapsedRealtime() - ApplicationLoader.startTime));
         NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.startAllHeavyOperations, 4096);
         MediaController.getInstance().setFeedbackView(feedbackView = actionBarLayout.getView(), true);

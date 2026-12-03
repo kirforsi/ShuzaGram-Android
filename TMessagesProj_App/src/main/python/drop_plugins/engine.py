@@ -9,9 +9,9 @@ from java import dynamic_proxy, jclass
 import android_utils
 import base_plugin
 import hook_utils
-from shuza_plugins import loader
+from drop_plugins import loader
 
-TAG = "ShuzaPlugins"
+TAG = "DropPlugins"
 
 _Log = jclass("android.util.Log")
 _PluginHost = jclass("org.telegram.messenger.plugins.PluginHost")
@@ -365,7 +365,7 @@ def _cleanup_instance(rec):
     prefix = "%s::" % rec.meta.id
     for token in [t for t in _setting_callbacks if t.startswith(prefix)]:
         _setting_callbacks.pop(token, None)
-    sys.modules.pop("shuza_plugin_%s" % rec.meta.id, None)
+    sys.modules.pop("drop_plugin_%s" % rec.meta.id, None)
     rec.module = None
     rec.instance = None
 

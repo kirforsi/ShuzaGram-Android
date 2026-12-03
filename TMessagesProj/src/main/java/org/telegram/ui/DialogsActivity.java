@@ -125,7 +125,7 @@ import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.NotificationsController;
 import org.telegram.messenger.R;
 import org.telegram.messenger.SharedConfig;
-import org.telegram.messenger.ShuzaMod;
+import org.telegram.messenger.DropMod;
 import org.telegram.messenger.UserConfig;
 import org.telegram.messenger.UserObject;
 import org.telegram.messenger.Utilities;
@@ -703,7 +703,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
 
     private final static int pin = 100;
     private final static int read = 101;
-    private final static int shuza_secret_read = 2026;
+    private final static int drop_secret_read = 2026;
     private final static int delete = 102;
     private final static int clear = 103;
     private final static int mute = 104;
@@ -4010,7 +4010,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                         undoView.showWithAction(did, UndoView.ACTION_REMOVED_FROM_FOLDER, neverShow.size(), filter, null, null);
                     }
                     hideActionMode(false);
-                } else if (id == pin || id == read || id == shuza_secret_read || id == delete || id == clear || id == mute || id == archive || id == block || id == archive2 || id == pin2) {
+                } else if (id == pin || id == read || id == drop_secret_read || id == delete || id == clear || id == mute || id == archive || id == block || id == archive2 || id == pin2) {
                     performSelectedDialogsAction(selectedDialogs, id, true, false);
                 }
             }
@@ -6750,7 +6750,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         addToFolderItem = otherItem.addSubItem(add_to_folder, R.drawable.msg_addfolder, LocaleController.getString(R.string.FilterAddTo));
         removeFromFolderItem = otherItem.addSubItem(remove_from_folder, R.drawable.msg_removefolder, LocaleController.getString(R.string.FilterRemoveFrom));
         readItem = otherItem.addSubItem(read, R.drawable.msg_markread, LocaleController.getString(R.string.MarkAsRead));
-        otherItem.addSubItem(shuza_secret_read, R.drawable.msg_markread, LocaleController.getString(R.string.ShuzaModReadSecretly));
+        otherItem.addSubItem(drop_secret_read, R.drawable.msg_markread, LocaleController.getString(R.string.DropModReadSecretly));
         clearItem = otherItem.addSubItem(clear, R.drawable.msg_clear, LocaleController.getString(R.string.ClearHistory));
         blockItem = otherItem.addSubItem(block, R.drawable.msg_block, LocaleController.getString(R.string.BlockUser));
 
@@ -9405,9 +9405,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                     pinnedActionCount++;
                     pinDialog(selectedDialog, false, filter, minPinnedNum, count == 1);
                 }
-            } else if (action == shuza_secret_read) {
+            } else if (action == drop_secret_read) {
                 // Read locally without telling the sender.
-                ShuzaMod.forceGhostRead(5000);
+                DropMod.forceGhostRead(5000);
                 markAsRead(selectedDialog);
             } else if (action == read) {
                 if (canReadCount != 0) {

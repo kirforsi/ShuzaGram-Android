@@ -24,15 +24,15 @@ public class NotificationsService extends Service {
         if (android.os.Build.VERSION.SDK_INT >= 26) {
             try {
                 android.app.NotificationManager nm = (android.app.NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-                android.app.NotificationChannel channel = new android.app.NotificationChannel("shuzamod_keepalive", LocaleController.getString(R.string.ShuzaModKeepAliveChannel), android.app.NotificationManager.IMPORTANCE_MIN);
+                android.app.NotificationChannel channel = new android.app.NotificationChannel("dropmod_keepalive", LocaleController.getString(R.string.DropModKeepAliveChannel), android.app.NotificationManager.IMPORTANCE_MIN);
                 channel.setShowBadge(false);
                 nm.createNotificationChannel(channel);
                 android.content.Intent open = new android.content.Intent(this, org.telegram.ui.LaunchActivity.class);
                 android.app.PendingIntent pi = android.app.PendingIntent.getActivity(this, 0, open, android.app.PendingIntent.FLAG_IMMUTABLE);
-                android.app.Notification n = new android.app.Notification.Builder(this, "shuzamod_keepalive")
+                android.app.Notification n = new android.app.Notification.Builder(this, "dropmod_keepalive")
                     .setSmallIcon(R.drawable.notification)
-                    .setContentTitle(LocaleController.getString(R.string.ShuzaModKeepAliveTitle))
-                    .setContentText(LocaleController.getString(R.string.ShuzaModKeepAliveText))
+                    .setContentTitle(LocaleController.getString(R.string.DropModKeepAliveTitle))
+                    .setContentText(LocaleController.getString(R.string.DropModKeepAliveText))
                     .setContentIntent(pi)
                     .setOngoing(true)
                     .build();

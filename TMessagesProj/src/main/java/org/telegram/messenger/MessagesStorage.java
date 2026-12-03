@@ -7856,9 +7856,9 @@ public class MessagesStorage extends BaseController {
 
     // DropGram: keep the previous text of edited messages. Runs on the
     // storage queue before putMessages overwrites the stored copy.
-    public void shuzaSaveEditHistory(long dialogId, ArrayList<TLRPC.Message> edited) {
-        ShuzaMod.load();
-        if (!ShuzaMod.keepEdits || edited == null || edited.isEmpty()) {
+    public void dropSaveEditHistory(long dialogId, ArrayList<TLRPC.Message> edited) {
+        DropMod.load();
+        if (!DropMod.keepEdits || edited == null || edited.isEmpty()) {
             return;
         }
         ArrayList<TLRPC.Message> copy = new ArrayList<>(edited);
@@ -7869,7 +7869,7 @@ public class MessagesStorage extends BaseController {
                 }
                 TLRPC.Message old = getMessageInternal(dialogId, message.id);
                 if (old != null && old.message != null && !old.message.equals(message.message)) {
-                    ShuzaMod.saveEdit(currentAccount, old);
+                    DropMod.saveEdit(currentAccount, old);
                 }
             }
         });

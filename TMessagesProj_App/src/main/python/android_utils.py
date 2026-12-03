@@ -19,7 +19,7 @@ class R(dynamic_proxy(_Runnable)):
             self.fn()
         except Exception:
             import traceback
-            _Log.e("ShuzaPlugins", traceback.format_exc())
+            _Log.e("DropPlugins", traceback.format_exc())
 
 
 class OnClickListener(dynamic_proxy(_View.OnClickListener)):
@@ -32,7 +32,7 @@ class OnClickListener(dynamic_proxy(_View.OnClickListener)):
             self.fn(view)
         except Exception:
             import traceback
-            _Log.e("ShuzaPlugins", traceback.format_exc())
+            _Log.e("DropPlugins", traceback.format_exc())
 
 
 class OnLongClickListener(dynamic_proxy(_View.OnLongClickListener)):
@@ -45,7 +45,7 @@ class OnLongClickListener(dynamic_proxy(_View.OnLongClickListener)):
             return bool(self.fn(view))
         except Exception:
             import traceback
-            _Log.e("ShuzaPlugins", traceback.format_exc())
+            _Log.e("DropPlugins", traceback.format_exc())
             return False
 
 
@@ -63,7 +63,7 @@ def cancel_run_on_ui_thread(runnable):
 
 
 def log(data):
-    _Log.d("ShuzaPlugins", str(data))
+    _Log.d("DropPlugins", str(data))
 
 
 def copy_to_clipboard(text, show_bulletin=True):

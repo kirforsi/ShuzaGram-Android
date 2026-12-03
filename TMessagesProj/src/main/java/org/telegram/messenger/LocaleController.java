@@ -4442,7 +4442,7 @@ public class LocaleController {
 
     @Nullable
     private String getStringV2(String key, @StringRes int stringRes, String fallback) {
-        return ShuzaMod.rebrand(getStringV2Raw(key, stringRes, fallback));
+        return DropMod.rebrand(getStringV2Raw(key, stringRes, fallback));
     }
 
     @Nullable

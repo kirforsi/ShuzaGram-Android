@@ -142,7 +142,7 @@ def load_module(path, meta):
     if source.startswith("\ufeff"):
         source = source[1:]
 
-    mod_name = "shuza_plugin_%s" % meta.id
+    mod_name = "drop_plugin_%s" % meta.id
     module = types.ModuleType(mod_name)
     module.__file__ = path
     module.__id__ = meta.id

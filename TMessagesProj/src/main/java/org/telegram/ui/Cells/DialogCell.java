@@ -82,7 +82,7 @@ import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
 import org.telegram.messenger.SharedConfig;
-import org.telegram.messenger.ShuzaModCloud;
+import org.telegram.messenger.DropModCloud;
 import org.telegram.messenger.UserConfig;
 import org.telegram.messenger.UserObject;
 import org.telegram.messenger.Utilities;
@@ -2252,7 +2252,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                         topicIconInName[0] = null;
                         nameString = showTopicIconInName ? ForumUtilities.getTopicSpannedName(forumTopic, Theme.dialogs_namePaint[paintIndex], topicIconInName, false) : AndroidUtilities.escape(forumTopic.title);
                     } else {
-                        nameString = ShuzaModCloud.withBadge(currentAccount, user.id, AndroidUtilities.escape(UserObject.getUserName(user)), Theme.dialogs_namePaint[paintIndex].getTextSize());
+                        nameString = DropModCloud.withBadge(currentAccount, user.id, AndroidUtilities.escape(UserObject.getUserName(user)), Theme.dialogs_namePaint[paintIndex].getTextSize());
                     }
                 }
                 if (nameString != null && nameString.length() == 0) {

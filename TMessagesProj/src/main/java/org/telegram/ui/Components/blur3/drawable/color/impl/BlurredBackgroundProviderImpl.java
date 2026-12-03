@@ -148,7 +148,7 @@ public class BlurredBackgroundProviderImpl {
     }
 
     public static BlurredBackgroundProvider bottomPanelChatActivity(Theme.ResourcesProvider resourcesProvider) {
-        final boolean shuzaGlass = Theme.shouldUseLiquidGlass(resourcesProvider);
+        final boolean dropGlass = Theme.shouldUseLiquidGlass(resourcesProvider);
         return new BlurredBackgroundProviderBuilder(resourcesProvider)
                 .setBackgroundColor((r, isDark) -> {
                     if (!checkBlurEnabled(resourcesProvider)) {
@@ -159,16 +159,16 @@ public class BlurredBackgroundProviderImpl {
                     final int colorBg = Theme.getColor(Theme.key_chat_messagePanelBackground, r);
                     return Theme.multAlpha(colorBg, alpha);
                 })
-                .setStrokeColorTop(shuzaGlass ? 0xBBFFFFFF : 0xFFFFFFFF, shuzaGlass ? 0x55FFFFFF : 0x28FFFFFF)
-                .setStrokeColorBottom(shuzaGlass ? 0x55FFFFFF : 0xFFFFFFFF, shuzaGlass ? 0x24FFFFFF : 0x14FFFFFF)
-                .setShadowColor(0x20000000, shuzaGlass ? 0x22000000 : 0)
+                .setStrokeColorTop(dropGlass ? 0xBBFFFFFF : 0xFFFFFFFF, dropGlass ? 0x55FFFFFF : 0x28FFFFFF)
+                .setStrokeColorBottom(dropGlass ? 0x55FFFFFF : 0xFFFFFFFF, dropGlass ? 0x24FFFFFF : 0x14FFFFFF)
+                .setShadowColor(0x20000000, dropGlass ? 0x22000000 : 0)
                 //.setShadowLayer(dpf2(10 / 3f), 0, dpf2(2 / 3f))
-                .setStrokeWidth(shuzaGlass ? dpf2(1f) : dpf2(0.5f), shuzaGlass ? dpf2(0.8f) : dpf2(0.5f))
+                .setStrokeWidth(dropGlass ? dpf2(1f) : dpf2(0.5f), dropGlass ? dpf2(0.8f) : dpf2(0.5f))
                 .build();
     }
 
     public static BlurredBackgroundProvider topPanelChatActivity(Theme.ResourcesProvider resourcesProvider) {
-        final boolean shuzaGlass = Theme.shouldUseLiquidGlass(resourcesProvider);
+        final boolean dropGlass = Theme.shouldUseLiquidGlass(resourcesProvider);
         return new BlurredBackgroundProviderBuilder(resourcesProvider)
                 .setBackgroundColor((r, isDark) -> {
                     if (!checkBlurEnabled(resourcesProvider)) {
@@ -180,11 +180,11 @@ public class BlurredBackgroundProviderImpl {
                     final int colorBg = Theme.getColor(Theme.key_chat_topPanelBackground, r);
                     return Theme.multAlpha(colorBg, alpha);
                 })
-                .setStrokeColorTop(shuzaGlass ? 0xBBFFFFFF : 0xFFFFFFFF, shuzaGlass ? 0x55FFFFFF : 0x20FFFFFF)
-                .setStrokeColorBottom(shuzaGlass ? 0x55FFFFFF : 0xFFFFFFFF, shuzaGlass ? 0x55FFFFFF : 0x14FFFFFF)
-                .setShadowColor(0x20000000, shuzaGlass ? 0x22000000 : 0)
+                .setStrokeColorTop(dropGlass ? 0xBBFFFFFF : 0xFFFFFFFF, dropGlass ? 0x55FFFFFF : 0x20FFFFFF)
+                .setStrokeColorBottom(dropGlass ? 0x55FFFFFF : 0xFFFFFFFF, dropGlass ? 0x55FFFFFF : 0x14FFFFFF)
+                .setShadowColor(0x20000000, dropGlass ? 0x22000000 : 0)
                 //.setShadowLayer(dpf2(10 / 3f), 0, dpf2(2 / 3f))
-                .setStrokeWidth(shuzaGlass ? dpf2(1f) : dpf2(0.55f), shuzaGlass ? dpf2(1f) : dpf2(0.55f))
+                .setStrokeWidth(dropGlass ? dpf2(1f) : dpf2(0.55f), dropGlass ? dpf2(1f) : dpf2(0.55f))
                 .build();
     }
 
@@ -338,7 +338,7 @@ public class BlurredBackgroundProviderImpl {
     }
 
     public static boolean checkBlurEnabled(int currentAccount, Theme.ResourcesProvider resourcesProvider) {
-        if (org.telegram.messenger.ShuzaMod.liquidGlass()) {
+        if (org.telegram.messenger.DropMod.liquidGlass()) {
             return SharedConfig.chatBlurEnabled();
         }
         final boolean isDark = resourcesProvider != null ? resourcesProvider.isDark() : Theme.isCurrentThemeDark();

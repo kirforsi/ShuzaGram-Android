@@ -251,9 +251,9 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
         // DropGram: the intro animation draws the Telegram logo, so show the
         // DropGram icon in its place.
         textureView.setAlpha(0f);
-        android.widget.ImageView shuzaLogo = new android.widget.ImageView(context);
-        shuzaLogo.setImageResource(R.mipmap.ic_launcher_round);
-        frameLayout2.addView(shuzaLogo, LayoutHelper.createFrame(150, 150, Gravity.CENTER));
+        android.widget.ImageView dropLogo = new android.widget.ImageView(context);
+        dropLogo.setImageResource(R.mipmap.ic_launcher_round);
+        frameLayout2.addView(dropLogo, LayoutHelper.createFrame(150, 150, Gravity.CENTER));
         textureView.setSurfaceTextureListener(new TextureView.SurfaceTextureListener() {
             @Override
             public void onSurfaceTextureAvailable(@NonNull SurfaceTexture surface, int width, int height) {

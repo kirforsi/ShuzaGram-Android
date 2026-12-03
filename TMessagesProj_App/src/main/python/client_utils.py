@@ -62,7 +62,7 @@ class RequestCallback(dynamic_proxy(_RequestDelegate)):
         try:
             self.fn(response, error)
         except Exception:
-            _Log.e("ShuzaPlugins", traceback.format_exc())
+            _Log.e("DropPlugins", traceback.format_exc())
 
 
 def send_request(request, fn=None, account=None):
@@ -196,7 +196,7 @@ def _params_from_dict(params):
         try:
             setattr(p, key, value)
         except Exception:
-            _Log.w("ShuzaPlugins", "send_message: unknown param %s" % key)
+            _Log.w("DropPlugins", "send_message: unknown param %s" % key)
     return p
 
 

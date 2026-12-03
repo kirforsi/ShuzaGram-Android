@@ -396,7 +396,7 @@ public class ConnectionsManager extends BaseController {
     }
 
     private void sendRequestInternal(TLObject object, RequestDelegate onComplete, RequestDelegateTimestamp onCompleteTimestamp, QuickAckDelegate onQuickAck, WriteToSocketDelegate onWriteToSocket, int flags, int datacenterId, int connectionType, boolean immediate, int requestToken) {
-        if (org.telegram.messenger.ShuzaMod.filterRequest(object)) {
+        if (org.telegram.messenger.DropMod.filterRequest(object)) {
             return;
         }
         // DropGram: plugin request hooks (modify or cancel before sending).
@@ -470,14 +470,14 @@ public class ConnectionsManager extends BaseController {
                         FileLog.d("java received " + resp + (error != null ? " error = " + error : "") + " messageId = 0x" + Long.toHexString(requestMsgId));
                         FileLog.dumpResponseAndRequest(currentAccount, object, resp, error, requestMsgId, finalStartRequestTime, requestToken);
                     }
-                    TLObject shuzaResp = resp;
+                    TLObject dropResp = resp;
                     if (org.telegram.messenger.plugins.PluginHost.hasResponseHooks) {
-                        Object shuzaR = org.telegram.messenger.plugins.PluginHost.postRequest(currentAccount, object, resp, error);
-                        if (shuzaR instanceof TLObject) {
-                            shuzaResp = (TLObject) shuzaR;
+                        Object dropR = org.telegram.messenger.plugins.PluginHost.postRequest(currentAccount, object, resp, error);
+                        if (dropR instanceof TLObject) {
+                            dropResp = (TLObject) dropR;
                         }
                     }
-                    final TLObject finalResponse = shuzaResp;
+                    final TLObject finalResponse = dropResp;
                     final TLRPC.TL_error finalError = error;
                     Utilities.stageQueue.postRunnable(() -> {
                         if (onComplete != null) {

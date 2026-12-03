@@ -19,12 +19,12 @@ import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 
-// Self-updater: reads https://shuzagram.com/mod/version.json
-// {"version_code": 71840, "version_name": "1.0.1", "url": "https://shuzagram.com/mod/ShuzaGram-mod.apk", "changelog": "..."}
+// Self-updater: reads https://dropgrams.com/mod/version.json
+// {"version_code": 71840, "version_name": "1.0.1", "url": "https://dropgrams.com/mod/DropGram-mod.apk", "changelog": "..."}
 // and offers to download and install a newer APK.
-public class ShuzaModUpdater {
+public class DropModUpdater {
 
-    public static final String VERSION_URL = "https://shuzagram.com/mod/version.json";
+    public static final String VERSION_URL = "https://dropgrams.com/mod/version.json";
     private static final long AUTO_CHECK_INTERVAL = 3 * 60 * 60 * 1000L;
 
     private static boolean checking;
@@ -60,7 +60,7 @@ public class ShuzaModUpdater {
                 int current = currentVersionCode();
                 if (result == null) {
                     if (manual) {
-                        alert(activity, LocaleController.getString(R.string.ShuzaModUpdateError));
+                        alert(activity, LocaleController.getString(R.string.DropModUpdateError));
                     }
                     return;
                 }
@@ -68,11 +68,11 @@ public class ShuzaModUpdater {
                 String url = result.optString("url", "");
                 if (remote <= current || TextUtils.isEmpty(url)) {
                     if (manual) {
-                        alert(activity, LocaleController.getString(R.string.ShuzaModUpdateNone));
+                        alert(activity, LocaleController.getString(R.string.DropModUpdateNone));
                     }
                     return;
                 }
-                if (!manual && ShuzaMod.prefs().getInt("skipped_update", 0) == remote) {
+                if (!manual && DropMod.prefs().getInt("skipped_update", 0) == remote) {
                     return;
                 }
                 offer(activity, remote, result.optString("version_name", String.valueOf(remote)), result.optString("changelog", ""), url);
@@ -82,10 +82,10 @@ public class ShuzaModUpdater {
 
     private static void offer(Activity activity, int remote, String versionName, String changelog, String url) {
         AlertDialog.Builder builder = new AlertDialog.Builder(activity);
-        builder.setTitle(LocaleController.formatString(R.string.ShuzaModUpdateTitle, versionName));
-        builder.setMessage(TextUtils.isEmpty(changelog) ? LocaleController.getString(R.string.ShuzaModUpdateText) : changelog);
-        builder.setPositiveButton(LocaleController.getString(R.string.ShuzaModUpdateInstall), (d, w) -> download(activity, url));
-        builder.setNegativeButton(LocaleController.getString(R.string.ShuzaModUpdateLater), (d, w) -> ShuzaMod.prefs().edit().putInt("skipped_update", remote).apply());
+        builder.setTitle(LocaleController.formatString(R.string.DropModUpdateTitle, versionName));
+        builder.setMessage(TextUtils.isEmpty(changelog) ? LocaleController.getString(R.string.DropModUpdateText) : changelog);
+        builder.setPositiveButton(LocaleController.getString(R.string.DropModUpdateInstall), (d, w) -> download(activity, url));
+        builder.setNegativeButton(LocaleController.getString(R.string.DropModUpdateLater), (d, w) -> DropMod.prefs().edit().putInt("skipped_update", remote).apply());
         builder.show();
     }
 
@@ -96,7 +96,7 @@ public class ShuzaModUpdater {
         Utilities.globalQueue.postRunnable(() -> {
             File dir = new File(ApplicationLoader.applicationContext.getFilesDir(), "cache");
             dir.mkdirs();
-            File apk = new File(dir, "shuzamod-update.apk");
+            File apk = new File(dir, "dropmod-update.apk");
             boolean ok = false;
             try {
                 HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
@@ -120,7 +120,7 @@ public class ShuzaModUpdater {
                 } catch (Exception ignore) {
                 }
                 if (!downloaded) {
-                    alert(activity, LocaleController.getString(R.string.ShuzaModUpdateError));
+                    alert(activity, LocaleController.getString(R.string.DropModUpdateError));
                     return;
                 }
                 install(activity, apk);
@@ -132,7 +132,7 @@ public class ShuzaModUpdater {
         try {
             if (Build.VERSION.SDK_INT >= 26 && !activity.getPackageManager().canRequestPackageInstalls()) {
                 activity.startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + activity.getPackageName())));
-                alert(activity, LocaleController.getString(R.string.ShuzaModUpdateAllow));
+                alert(activity, LocaleController.getString(R.string.DropModUpdateAllow));
                 return;
             }
             Intent intent = new Intent(Intent.ACTION_VIEW);
@@ -142,13 +142,13 @@ public class ShuzaModUpdater {
             activity.startActivity(intent);
         } catch (Exception e) {
             FileLog.e(e);
-            alert(activity, LocaleController.getString(R.string.ShuzaModUpdateError));
+            alert(activity, LocaleController.getString(R.string.DropModUpdateError));
         }
     }
 
     private static void alert(Activity activity, String text) {
         AlertDialog.Builder builder = new AlertDialog.Builder(activity);
-        builder.setTitle(LocaleController.getString(R.string.ShuzaModTitle));
+        builder.setTitle(LocaleController.getString(R.string.DropModTitle));
         builder.setMessage(text);
         builder.setPositiveButton(LocaleController.getString(R.string.OK), null);
         builder.show();

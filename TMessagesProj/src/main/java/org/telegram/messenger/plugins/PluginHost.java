@@ -7,7 +7,7 @@ import java.util.Map;
 import org.telegram.messenger.FileLog;
 
 // Bridge between Telegram code and the plugin engine (Python, see
-// TMessagesProj_App/src/main/python/shuza_plugins). Telegram calls the static
+// TMessagesProj_App/src/main/python/drop_plugins). Telegram calls the static
 // dispatch methods; they are no-ops until the engine registers itself.
 public final class PluginHost {
 

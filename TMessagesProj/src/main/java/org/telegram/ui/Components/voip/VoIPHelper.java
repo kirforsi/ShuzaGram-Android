@@ -73,20 +73,20 @@ public class VoIPHelper {
 
 	private static final int VOIP_SUPPORT_ID = 4244000;
 
-	private static boolean shuzaCallConfirmed;
+	private static boolean dropCallConfirmed;
 
 	public static void startCall(TLRPC.User user, boolean videoCall, boolean canVideoCall, final Activity activity, TLRPC.UserFull userFull, AccountInstance accountInstance) {
 		// DropGram: ask before calling so a stray tap does not ring anyone.
-		if (!shuzaCallConfirmed && activity != null && user != null && org.telegram.messenger.ShuzaMod.prefs().getBoolean("confirm_calls", true)) {
+		if (!dropCallConfirmed && activity != null && user != null && org.telegram.messenger.DropMod.prefs().getBoolean("confirm_calls", true)) {
 			org.telegram.ui.ActionBar.AlertDialog.Builder builder = new org.telegram.ui.ActionBar.AlertDialog.Builder(activity);
-			builder.setTitle(LocaleController.getString(videoCall ? R.string.ShuzaModCallConfirmVideo : R.string.ShuzaModCallConfirm));
-			builder.setMessage(LocaleController.formatString(R.string.ShuzaModCallConfirmText, org.telegram.messenger.UserObject.getUserName(user)));
-			builder.setPositiveButton(LocaleController.getString(R.string.ShuzaModCallConfirmButton), (d, w) -> {
-				shuzaCallConfirmed = true;
+			builder.setTitle(LocaleController.getString(videoCall ? R.string.DropModCallConfirmVideo : R.string.DropModCallConfirm));
+			builder.setMessage(LocaleController.formatString(R.string.DropModCallConfirmText, org.telegram.messenger.UserObject.getUserName(user)));
+			builder.setPositiveButton(LocaleController.getString(R.string.DropModCallConfirmButton), (d, w) -> {
+				dropCallConfirmed = true;
 				try {
 					startCall(user, videoCall, canVideoCall, activity, userFull, accountInstance);
 				} finally {
-					shuzaCallConfirmed = false;
+					dropCallConfirmed = false;
 				}
 			});
 			builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);

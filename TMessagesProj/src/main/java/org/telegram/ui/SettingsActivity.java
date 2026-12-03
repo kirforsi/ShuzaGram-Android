@@ -697,9 +697,9 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             items.add(UItem.asShadow(null));
         }
 
-        int shuzaInvites = org.telegram.messenger.ShuzaModCloud.myCouple(currentAccount) == null ? org.telegram.messenger.ShuzaModCloud.invites(currentAccount).size() : 0;
-        items.add(SettingCell.Factory.of(2026, IconBackgroundColors.PURPLE.top, IconBackgroundColors.PURPLE.bottom, R.drawable.settings_privacy, getString(R.string.ShuzaModTitle),
-            shuzaInvites > 0 ? "💌 " + LocaleController.formatPluralString("ShuzaModCoupleInvites", shuzaInvites) : getString(R.string.ShuzaModSettingsInfo)));
+        int dropInvites = org.telegram.messenger.DropModCloud.myCouple(currentAccount) == null ? org.telegram.messenger.DropModCloud.invites(currentAccount).size() : 0;
+        items.add(SettingCell.Factory.of(2026, IconBackgroundColors.PURPLE.top, IconBackgroundColors.PURPLE.bottom, R.drawable.settings_privacy, getString(R.string.DropModTitle),
+            dropInvites > 0 ? "💌 " + LocaleController.formatPluralString("DropModCoupleInvites", dropInvites) : getString(R.string.DropModSettingsInfo)));
         items.add(UItem.asShadow(null));
         items.add(SettingCell.Factory.of(1, IconBackgroundColors.BLUE.top, IconBackgroundColors.BLUE.bottom, R.drawable.settings_account, getString(R.string.SettingsAccount), getString(R.string.SettingsAccountInfo)));
         items.add(SettingCell.Factory.of(2, IconBackgroundColors.ORANGE.top, IconBackgroundColors.ORANGE.bottom, R.drawable.settings_chat, getString(R.string.SettingsChat), getString(R.string.SettingsChatInfo)));
@@ -823,7 +823,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
         }
         switch (item.id) {
             case 2026:
-                presentSettingFragment(new ShuzaModSettingsActivity());
+                presentSettingFragment(new DropModSettingsActivity());
                 break;
             case 1:
                 presentSettingFragment(new UserInfoActivity());

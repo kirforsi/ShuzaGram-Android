@@ -5,7 +5,7 @@ _Log = jclass("android.util.Log")
 
 
 def init():
-    _Log.i("ShuzaPlugins", "starting engine")
-    from shuza_plugins import engine
+    _Log.i("DropPlugins", "starting engine")
+    from drop_plugins import engine
     engine.start()
-    _Log.i("ShuzaPlugins", engine.engine_info())
+    _Log.i("DropPlugins", engine.engine_info())

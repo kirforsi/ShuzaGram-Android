@@ -162,7 +162,7 @@ import org.telegram.messenger.NotificationsController;
 import org.telegram.messenger.R;
 import org.telegram.messenger.SendMessagesHelper;
 import org.telegram.messenger.SharedConfig;
-import org.telegram.messenger.ShuzaModCloud;
+import org.telegram.messenger.DropModCloud;
 import org.telegram.messenger.SvgHelper;
 import org.telegram.messenger.UserConfig;
 import org.telegram.messenger.UserObject;
@@ -567,7 +567,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private final static int add_contact = 1;
     private final static int block_contact = 2;
     private final static int share_contact = 3;
-    private final static int shuza_couple = 2026;
+    private final static int drop_couple = 2026;
     private final static int edit_contact = 4;
     private final static int delete_contact = 5;
     private final static int leave_group = 7;
@@ -620,7 +620,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     public int birthdayRow;
     private int setUsernameRow;
     private int bioRow;
-    private int shuzaCoupleRow;
+    private int dropCoupleRow;
     private int phoneSuggestionSectionRow;
     private int graceSuggestionRow;
     private int graceSuggestionSectionRow;
@@ -1370,11 +1370,11 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     backgroundPaint.setAlpha((int) (0xFF * progressToGradient));
                     canvas.drawRect(0, 0, getMeasuredWidth(), y1, backgroundPaint);
                 }
-                android.graphics.Bitmap shuzaBanner = userId != 0 ? ShuzaModCloud.banner(currentAccount, userId) : null;
-                if (shuzaBanner != null) {
-                    ShuzaModCloud.drawBanner(canvas, shuzaBanner, getMeasuredWidth(), y1);
+                android.graphics.Bitmap dropBanner = userId != 0 ? DropModCloud.banner(currentAccount, userId) : null;
+                if (dropBanner != null) {
+                    DropModCloud.drawBanner(canvas, dropBanner, getMeasuredWidth(), y1);
                 }
-                if (hasEmoji && shuzaBanner == null) {
+                if (hasEmoji && dropBanner == null) {
                     final float loadedScale = emojiLoadedT.set(isEmojiLoaded());
                     boolean shoudIgnore = openAnimationInProgress && playProfileAnimation == 2;
                     if (!shoudIgnore && loadedScale > 0 && avatarContainer != null) {
@@ -2200,7 +2200,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             getNotificationCenter().addObserver(this, NotificationCenter.channelRightsUpdated);
             getNotificationCenter().addObserver(this, NotificationCenter.chatWasBoostedByUser);
             NotificationCenter.getGlobalInstance().addObserver(this, NotificationCenter.uploadStoryEnd);
-            getNotificationCenter().addObserver(this, NotificationCenter.shuzaModCoupleUpdated);
+            getNotificationCenter().addObserver(this, NotificationCenter.dropModCoupleUpdated);
             sortedUsers = new ArrayList<>();
             updateOnlineCount(true);
             if (chatInfo == null) {
@@ -2415,7 +2415,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             getMessagesController().cancelLoadFullUser(userId);
         } else if (chatId != 0) {
             NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.uploadStoryEnd);
-            getNotificationCenter().removeObserver(this, NotificationCenter.shuzaModCoupleUpdated);
+            getNotificationCenter().removeObserver(this, NotificationCenter.dropModCoupleUpdated);
             getNotificationCenter().removeObserver(this, NotificationCenter.chatWasBoostedByUser);
             getNotificationCenter().removeObserver(this, NotificationCenter.chatInfoDidLoad);
             getNotificationCenter().removeObserver(this, NotificationCenter.chatOnlineCountDidLoad);
@@ -2568,14 +2568,14 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     args.putLong("user_id", user.id);
                     args.putBoolean("addContact", true);
                     openAddToContact(user, args);
-                } else if (id == shuza_couple) {
+                } else if (id == drop_couple) {
                     TLRPC.User partner = getMessagesController().getUser(userId);
                     AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), resourcesProvider);
-                    builder.setTitle(getString(R.string.ShuzaModCoupleOffer));
-                    builder.setMessage(LocaleController.formatString(R.string.ShuzaModCoupleOfferText, partner != null ? UserObject.getUserName(partner) : ""));
-                    builder.setPositiveButton(getString(R.string.ShuzaModCoupleSend), (d, w) -> ShuzaModCloud.invite(currentAccount, userId, () -> {
-                        BulletinFactory.of(ProfileActivity.this).createSimpleBulletin(R.raw.done, getString(R.string.ShuzaModCoupleSent)).show();
-                        SendMessagesHelper.getInstance(currentAccount).sendMessage(SendMessagesHelper.SendMessageParams.of(getString(R.string.ShuzaModCoupleInviteMessage), userId));
+                    builder.setTitle(getString(R.string.DropModCoupleOffer));
+                    builder.setMessage(LocaleController.formatString(R.string.DropModCoupleOfferText, partner != null ? UserObject.getUserName(partner) : ""));
+                    builder.setPositiveButton(getString(R.string.DropModCoupleSend), (d, w) -> DropModCloud.invite(currentAccount, userId, () -> {
+                        BulletinFactory.of(ProfileActivity.this).createSimpleBulletin(R.raw.done, getString(R.string.DropModCoupleSent)).show();
+                        SendMessagesHelper.getInstance(currentAccount).sendMessage(SendMessagesHelper.SendMessageParams.of(getString(R.string.DropModCoupleInviteMessage), userId));
                     }));
                     builder.setNegativeButton(getString(R.string.Cancel), null);
                     showDialog(builder.create());
@@ -4663,8 +4663,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 Bundle args = new Bundle();
                 args.putLong("chat_id", userInfo.personal_channel_id);
                 presentFragment(new ChatActivity(args));
-            } else if (position == shuzaCoupleRow) {
-                ShuzaModCloud.Couple couple = ShuzaModCloud.coupleFor(currentAccount, userId);
+            } else if (position == dropCoupleRow) {
+                DropModCloud.Couple couple = DropModCloud.coupleFor(currentAccount, userId);
                 if (couple != null && couple.partnerId != userId) {
                     Bundle args = new Bundle();
                     args.putLong("user_id", couple.partnerId);
@@ -9073,7 +9073,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     @SuppressWarnings("unchecked")
     @Override
     public void didReceivedNotification(int id, int account, final Object... args) {
-        if (id == NotificationCenter.shuzaModCoupleUpdated) {
+        if (id == NotificationCenter.dropModCoupleUpdated) {
             if (account == currentAccount) {
                 updateListAnimated(false);
                 if (topView != null) {
@@ -10495,7 +10495,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         numberSectionRow = -1;
         numberRow = -1;
         birthdayRow = -1;
-        shuzaCoupleRow = -1;
+        dropCoupleRow = -1;
         setUsernameRow = -1;
         bioRow = -1;
         channelRow = -1;
@@ -10745,9 +10745,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     }
                 }
                 infoStartRow = rowCount;
-                ShuzaModCloud.Couple shuzaCouple = isBot ? null : ShuzaModCloud.coupleFor(currentAccount, userId);
-                if (shuzaCouple != null && shuzaCouple.partnerId != 0 && (!shuzaCouple.hidden || UserObject.isUserSelf(user))) {
-                    shuzaCoupleRow = rowCount++;
+                DropModCloud.Couple dropCouple = isBot ? null : DropModCloud.coupleFor(currentAccount, userId);
+                if (dropCouple != null && dropCouple.partnerId != 0 && (!dropCouple.hidden || UserObject.isUserSelf(user))) {
+                    dropCoupleRow = rowCount++;
                 }
                 if (!isBot && (hasPhone || !hasInfo)) {
                     phoneRow = rowCount++;
@@ -11467,7 +11467,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         (getContactsController().contactsDict.size() != 0 || !getContactsController().isLoadingContacts())) {
                     nameTextView[a].setText(PhoneFormat.getInstance().format("+" + user.phone));
                 } else {
-                    nameTextView[a].setText(ShuzaModCloud.withBadge(currentAccount, user.id, newString, nameTextView[a].getTextPaint().getTextSize()));
+                    nameTextView[a].setText(DropModCloud.withBadge(currentAccount, user.id, newString, nameTextView[a].getTextPaint().getTextSize()));
                 }
                 if (a == 0 && onlineTextOverride != null) {
                     onlineTextView[a].setText(onlineTextOverride);
@@ -12221,8 +12221,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     otherItem.addSubItem(delete_contact, R.drawable.msg_delete, LocaleController.getString(R.string.DeleteContact));
                 }
                 if (!UserObject.isDeleted(user) && !isBot && currentEncryptedChat == null && !userBlocked && userId != 333000 && userId != 777000 && userId != 42777) {
-                    if (ShuzaModCloud.myCouple(currentAccount) == null) {
-                        otherItem.addSubItem(shuza_couple, R.drawable.msg_addcontact, getString(R.string.ShuzaModCoupleOffer));
+                    if (DropModCloud.myCouple(currentAccount) == null) {
+                        otherItem.addSubItem(drop_couple, R.drawable.msg_addcontact, getString(R.string.DropModCoupleOffer));
                     }
                     if (!BuildVars.IS_BILLING_UNAVAILABLE && !user.self && !user.bot && !MessagesController.isSupportUser(user) && !getMessagesController().premiumPurchaseBlocked()) {
                         StarsController.getInstance(currentAccount).loadStarGifts();
@@ -13507,14 +13507,14 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     TextDetailCell detailCell = (TextDetailCell) holder.itemView;
                     boolean containsQr = false;
                     boolean containsGift = false;
-                    if (position == shuzaCoupleRow) {
-                        ShuzaModCloud.Couple couple = ShuzaModCloud.coupleFor(currentAccount, userId);
+                    if (position == dropCoupleRow) {
+                        DropModCloud.Couple couple = DropModCloud.coupleFor(currentAccount, userId);
                         if (couple != null && couple.partnerId != 0) {
                             TLRPC.User partner = getMessagesController().getUser(couple.partnerId);
                             String partnerName = partner != null ? UserObject.getUserName(partner) : String.valueOf(couple.partnerId);
                             int days = couple.days();
-                            detailCell.setTextAndValue("💞 " + LocaleController.formatString(R.string.ShuzaModCoupleWith, partnerName),
-                                ShuzaModCloud.levelEmoji(days) + " " + LocaleController.formatPluralString("ShuzaModTogetherDays", days) + (couple.hidden ? " · " + LocaleController.getString(R.string.ShuzaModCoupleHiddenShort) : ""), false);
+                            detailCell.setTextAndValue("💞 " + LocaleController.formatString(R.string.DropModCoupleWith, partnerName),
+                                DropModCloud.levelEmoji(days) + " " + LocaleController.formatPluralString("DropModTogetherDays", days) + (couple.hidden ? " · " + LocaleController.getString(R.string.DropModCoupleHiddenShort) : ""), false);
                         }
                     } else if (position == birthdayRow) {
                         TLRPC.UserFull userFull = getMessagesController().getUserFull(userId);
@@ -14374,7 +14374,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             if (position == infoHeaderRow || position == membersHeaderRow || position == settingsSectionRow2 ||
                     position == numberSectionRow || position == helpHeaderRow || position == debugHeaderRow || position == botPermissionsHeader) {
                 return VIEW_TYPE_HEADER;
-            } else if (position == phoneRow || position == locationRow || position == numberRow || position == birthdayRow || position == shuzaCoupleRow) {
+            } else if (position == phoneRow || position == locationRow || position == numberRow || position == birthdayRow || position == dropCoupleRow) {
                 return VIEW_TYPE_TEXT_DETAIL;
             } else if (position == usernameRow || position == setUsernameRow) {
                 return VIEW_TYPE_TEXT_DETAIL_MULTILINE;

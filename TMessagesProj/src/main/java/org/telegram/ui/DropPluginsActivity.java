@@ -15,13 +15,13 @@ import java.util.List;
 import java.util.Map;
 
 // DropGram plugin list, backed by the plugin engine through PluginHost.
-public class ShuzaPluginsActivity extends UniversalFragment {
+public class DropPluginsActivity extends UniversalFragment {
 
     private final ArrayList<Map<String, Object>> shown = new ArrayList<>();
 
     @Override
     protected CharSequence getTitle() {
-        return LocaleController.getString(R.string.ShuzaModPluginsTitle);
+        return LocaleController.getString(R.string.DropModPluginsTitle);
     }
 
     @Override
@@ -44,7 +44,7 @@ public class ShuzaPluginsActivity extends UniversalFragment {
     @SuppressWarnings("unchecked")
     protected void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
         shown.clear();
-        items.add(UItem.asHeader(LocaleController.getString(R.string.ShuzaModPluginsTitle)));
+        items.add(UItem.asHeader(LocaleController.getString(R.string.DropModPluginsTitle)));
         int index = 0;
         for (Object o : PluginHost.listPlugins()) {
             Map<String, Object> m = (Map<String, Object>) o;
@@ -54,9 +54,9 @@ public class ShuzaPluginsActivity extends UniversalFragment {
             index++;
         }
         if (shown.isEmpty()) {
-            items.add(UItem.asShadow(LocaleController.getString(R.string.ShuzaModPluginsEmpty)));
+            items.add(UItem.asShadow(LocaleController.getString(R.string.DropModPluginsEmpty)));
         } else {
-            items.add(UItem.asShadow(LocaleController.getString(R.string.ShuzaModPluginsHint)));
+            items.add(UItem.asShadow(LocaleController.getString(R.string.DropModPluginsHint)));
         }
     }
 
@@ -78,12 +78,12 @@ public class ShuzaPluginsActivity extends UniversalFragment {
         b.setTitle(name);
         String error = str(m, "error");
         CharSequence[] options = new CharSequence[]{
-                LocaleController.getString(R.string.ShuzaModPluginSettings),
-                LocaleController.getString(R.string.ShuzaModPluginUninstall)
+                LocaleController.getString(R.string.DropModPluginSettings),
+                LocaleController.getString(R.string.DropModPluginUninstall)
         };
         b.setItems(options, (dialog, which) -> {
             if (which == 0) {
-                presentFragment(new ShuzaPluginSettingsActivity(id, name));
+                presentFragment(new DropPluginSettingsActivity(id, name));
             } else {
                 PluginHost.uninstall(id);
                 if (listView != null && listView.adapter != null) listView.adapter.update(true);

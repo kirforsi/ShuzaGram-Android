@@ -260,9 +260,9 @@ public class AndroidUtilities {
     public static ThreadLocal<byte[]> bufferLocal = new ThreadLocal<>();
 
     public static Typeface bold() {
-        Typeface shuzaFont = ShuzaMod.font(true);
-        if (shuzaFont != null) {
-            return shuzaFont;
+        Typeface dropFont = DropMod.font(true);
+        if (dropFont != null) {
+            return dropFont;
         }
         if (mediumTypeface == null) {
             if (SharedConfig.useSystemBoldFont && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -4334,13 +4334,13 @@ public class AndroidUtilities {
 
     public static boolean openForView(MessageObject message, Activity activity, Theme.ResourcesProvider resourcesProvider, boolean restrict) {
         {
-            String shuzaName = message.getDocumentName();
-            if (shuzaName != null && shuzaName.toLowerCase().endsWith(".plugin")) {
+            String dropName = message.getDocumentName();
+            if (dropName != null && dropName.toLowerCase().endsWith(".plugin")) {
                 File pf = message.messageOwner.attachPath != null && message.messageOwner.attachPath.length() != 0 ? new File(message.messageOwner.attachPath) : null;
                 if (pf == null || !pf.exists()) {
                     pf = FileLoader.getInstance(message.currentAccount).getPathToMessage(message.messageOwner);
                 }
-                if (pf != null && pf.exists() && ShuzaMod.offerInstallPlugin(activity, pf.getAbsolutePath(), shuzaName)) {
+                if (pf != null && pf.exists() && DropMod.offerInstallPlugin(activity, pf.getAbsolutePath(), dropName)) {
                     return true;
                 }
             }

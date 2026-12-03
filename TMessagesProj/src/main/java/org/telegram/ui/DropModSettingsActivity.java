@@ -11,9 +11,9 @@ import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.R;
-import org.telegram.messenger.ShuzaMod;
-import org.telegram.messenger.ShuzaModCloud;
-import org.telegram.messenger.ShuzaModUpdater;
+import org.telegram.messenger.DropMod;
+import org.telegram.messenger.DropModCloud;
+import org.telegram.messenger.DropModUpdater;
 import org.telegram.messenger.UserObject;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
@@ -34,7 +34,7 @@ import java.util.ArrayList;
 import static org.telegram.messenger.LocaleController.getString;
 
 // DropGram settings: a hub with one page per feature.
-public class ShuzaModSettingsActivity extends UniversalFragment {
+public class DropModSettingsActivity extends UniversalFragment {
 
     private static final int PAGE_HUB = 0, PAGE_GLASS = 1, PAGE_GHOST = 2, PAGE_MESSAGES = 3, PAGE_COUPLE = 4, PAGE_THEMES = 5, PAGE_BANNER = 6, PAGE_LOOK = 7, PAGE_OTHER = 8;
     private static final int OPEN_LOOK = 8, OPEN_OTHER = 9;
@@ -56,41 +56,41 @@ public class ShuzaModSettingsActivity extends UniversalFragment {
     private static final int REQUEST_BACKGROUND = 2026, REQUEST_BANNER = 2027;
 
     private static final String[][] THEMES = {
-        {"shuza_lilac.attheme", "DropGram Lilac"},
-        {"shuza_mint.attheme", "DropGram Mint"},
-        {"shuza_amoled.attheme", "DropGram AMOLED"},
-        {"shuza_crimson.attheme", "DropGram Crimson"},
+        {"drop_lilac.attheme", "DropGram Lilac"},
+        {"drop_mint.attheme", "DropGram Mint"},
+        {"drop_amoled.attheme", "DropGram AMOLED"},
+        {"drop_crimson.attheme", "DropGram Crimson"},
     };
 
     private final int page;
     private boolean bannerUploading;
 
-    public ShuzaModSettingsActivity() {
+    public DropModSettingsActivity() {
         this(PAGE_HUB);
     }
 
-    public ShuzaModSettingsActivity(int page) {
+    public DropModSettingsActivity(int page) {
         this.page = page;
     }
 
     @Override
     protected CharSequence getTitle() {
         switch (page) {
-            case PAGE_GLASS: return getString(R.string.ShuzaModGlassTitle);
-            case PAGE_GHOST: return getString(R.string.ShuzaModGhostHeader);
-            case PAGE_MESSAGES: return getString(R.string.ShuzaModMessagesHeader);
-            case PAGE_COUPLE: return getString(R.string.ShuzaModCoupleHeader);
-            case PAGE_THEMES: return getString(R.string.ShuzaModThemesHeader);
-            case PAGE_BANNER: return getString(R.string.ShuzaModBannerTitle);
-            case PAGE_LOOK: return getString(R.string.ShuzaModLookTitle);
-            case PAGE_OTHER: return getString(R.string.ShuzaModOtherTitle);
-            default: return getString(R.string.ShuzaModTitle);
+            case PAGE_GLASS: return getString(R.string.DropModGlassTitle);
+            case PAGE_GHOST: return getString(R.string.DropModGhostHeader);
+            case PAGE_MESSAGES: return getString(R.string.DropModMessagesHeader);
+            case PAGE_COUPLE: return getString(R.string.DropModCoupleHeader);
+            case PAGE_THEMES: return getString(R.string.DropModThemesHeader);
+            case PAGE_BANNER: return getString(R.string.DropModBannerTitle);
+            case PAGE_LOOK: return getString(R.string.DropModLookTitle);
+            case PAGE_OTHER: return getString(R.string.DropModOtherTitle);
+            default: return getString(R.string.DropModTitle);
         }
     }
 
     @Override
     protected void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
-        ShuzaMod.load();
+        DropMod.load();
         switch (page) {
             case PAGE_GLASS: fillGlass(items); break;
             case PAGE_GHOST: fillGhost(items); break;
@@ -110,87 +110,87 @@ public class ShuzaModSettingsActivity extends UniversalFragment {
 
     private void fillHub(ArrayList<UItem> items) {
         items.add(UItem.asShadow(null));
-        items.add(row(OPEN_GLASS, IconBackgroundColors.PURPLE, R.drawable.settings_features, getString(R.string.ShuzaModGlassTitle), getString(R.string.ShuzaModGlassSubtitle)));
-        items.add(row(OPEN_BANNER, IconBackgroundColors.BLUE_LIGHT, R.drawable.settings_account, getString(R.string.ShuzaModBannerTitle), getString(R.string.ShuzaModBannerSubtitle)));
-        items.add(row(OPEN_LOOK, IconBackgroundColors.CYAN, R.drawable.settings_language, getString(R.string.ShuzaModLookTitle), getString(R.string.ShuzaModLookSubtitle)));
-        items.add(row(OPEN_THEMES, IconBackgroundColors.ORANGE, R.drawable.settings_chat, getString(R.string.ShuzaModThemesHeader), getString(R.string.ShuzaModThemesSubtitle)));
+        items.add(row(OPEN_GLASS, IconBackgroundColors.PURPLE, R.drawable.settings_features, getString(R.string.DropModGlassTitle), getString(R.string.DropModGlassSubtitle)));
+        items.add(row(OPEN_BANNER, IconBackgroundColors.BLUE_LIGHT, R.drawable.settings_account, getString(R.string.DropModBannerTitle), getString(R.string.DropModBannerSubtitle)));
+        items.add(row(OPEN_LOOK, IconBackgroundColors.CYAN, R.drawable.settings_language, getString(R.string.DropModLookTitle), getString(R.string.DropModLookSubtitle)));
+        items.add(row(OPEN_THEMES, IconBackgroundColors.ORANGE, R.drawable.settings_chat, getString(R.string.DropModThemesHeader), getString(R.string.DropModThemesSubtitle)));
         items.add(UItem.asShadow(null));
-        int invites = ShuzaModCloud.myCouple(currentAccount) == null ? ShuzaModCloud.invites(currentAccount).size() : 0;
-        ShuzaModCloud.Couple couple = ShuzaModCloud.myCouple(currentAccount);
-        CharSequence coupleSubtitle = couple != null ? "💞 " + userName(couple.partnerId) + " · " + LocaleController.formatPluralString("ShuzaModTogetherDays", couple.days())
-            : invites > 0 ? "💌 " + LocaleController.formatPluralString("ShuzaModCoupleInvites", invites) : getString(R.string.ShuzaModCoupleSubtitle);
-        items.add(row(OPEN_COUPLE, IconBackgroundColors.RED, R.drawable.settings_gift, getString(R.string.ShuzaModCoupleHeader), coupleSubtitle));
-        items.add(row(OPEN_GHOST, IconBackgroundColors.GRAY, R.drawable.settings_privacy, getString(R.string.ShuzaModGhostHeader), ghostSummary()));
-        items.add(row(OPEN_MESSAGES, IconBackgroundColors.GREEN, R.drawable.settings_data, getString(R.string.ShuzaModMessagesHeader), getString(R.string.ShuzaModMessagesSubtitle)));
-        items.add(row(OPEN_OTHER, IconBackgroundColors.BLUE_DEEP, R.drawable.settings_devices, getString(R.string.ShuzaModOtherTitle), getString(R.string.ShuzaModOtherSubtitle)));
+        int invites = DropModCloud.myCouple(currentAccount) == null ? DropModCloud.invites(currentAccount).size() : 0;
+        DropModCloud.Couple couple = DropModCloud.myCouple(currentAccount);
+        CharSequence coupleSubtitle = couple != null ? "💞 " + userName(couple.partnerId) + " · " + LocaleController.formatPluralString("DropModTogetherDays", couple.days())
+            : invites > 0 ? "💌 " + LocaleController.formatPluralString("DropModCoupleInvites", invites) : getString(R.string.DropModCoupleSubtitle);
+        items.add(row(OPEN_COUPLE, IconBackgroundColors.RED, R.drawable.settings_gift, getString(R.string.DropModCoupleHeader), coupleSubtitle));
+        items.add(row(OPEN_GHOST, IconBackgroundColors.GRAY, R.drawable.settings_privacy, getString(R.string.DropModGhostHeader), ghostSummary()));
+        items.add(row(OPEN_MESSAGES, IconBackgroundColors.GREEN, R.drawable.settings_data, getString(R.string.DropModMessagesHeader), getString(R.string.DropModMessagesSubtitle)));
+        items.add(row(OPEN_OTHER, IconBackgroundColors.BLUE_DEEP, R.drawable.settings_devices, getString(R.string.DropModOtherTitle), getString(R.string.DropModOtherSubtitle)));
         items.add(UItem.asShadow(null));
-        items.add(row(OPEN_PLUGINS, IconBackgroundColors.PURPLE, R.drawable.settings_features, getString(R.string.ShuzaModPluginsTitle), getString(R.string.ShuzaModPluginsSubtitle)));
-        items.add(UItem.asButton(PLUGIN_INSTALL, R.drawable.msg_download, getString(R.string.ShuzaModPluginInstall)));
-        items.add(UItem.asShadow(getString(R.string.ShuzaModPluginWarning)));
-        items.add(row(CHECK_UPDATE, IconBackgroundColors.BLUE, R.drawable.settings_faq, getString(R.string.ShuzaModCheckUpdate), LocaleController.formatString(R.string.ShuzaModVersion, ShuzaModUpdater.currentVersionCode())));
+        items.add(row(OPEN_PLUGINS, IconBackgroundColors.PURPLE, R.drawable.settings_features, getString(R.string.DropModPluginsTitle), getString(R.string.DropModPluginsSubtitle)));
+        items.add(UItem.asButton(PLUGIN_INSTALL, R.drawable.msg_download, getString(R.string.DropModPluginInstall)));
+        items.add(UItem.asShadow(getString(R.string.DropModPluginWarning)));
+        items.add(row(CHECK_UPDATE, IconBackgroundColors.BLUE, R.drawable.settings_faq, getString(R.string.DropModCheckUpdate), LocaleController.formatString(R.string.DropModVersion, DropModUpdater.currentVersionCode())));
         items.add(UItem.asShadow(null));
     }
 
     private CharSequence ghostSummary() {
-        int on = (ShuzaMod.ghostOnline ? 1 : 0) + (ShuzaMod.ghostTyping ? 1 : 0) + (ShuzaMod.ghostRead ? 1 : 0) + (ShuzaMod.ghostStories ? 1 : 0);
-        return on == 0 ? getString(R.string.ShuzaModGhostOff) : LocaleController.formatString(R.string.ShuzaModGhostOn, on, 4);
+        int on = (DropMod.ghostOnline ? 1 : 0) + (DropMod.ghostTyping ? 1 : 0) + (DropMod.ghostRead ? 1 : 0) + (DropMod.ghostStories ? 1 : 0);
+        return on == 0 ? getString(R.string.DropModGhostOff) : LocaleController.formatString(R.string.DropModGhostOn, on, 4);
     }
 
     private void fillGlass(ArrayList<UItem> items) {
-        items.add(UItem.asCheck(GLASS_LIQUID, getString(R.string.ShuzaModLiquidGlass)).setChecked(ShuzaMod.liquidGlass()));
-        items.add(UItem.asShadow(getString(R.string.ShuzaModLiquidGlassInfo)));
-        items.add(UItem.asCheck(GLASS_TOGGLE, getString(R.string.ShuzaModGlassToggle)).setChecked(ShuzaMod.glassEnabled()));
-        items.add(UItem.asShadow(getString(R.string.ShuzaModGlassInfo)));
-        if (!ShuzaMod.glassEnabled()) {
+        items.add(UItem.asCheck(GLASS_LIQUID, getString(R.string.DropModLiquidGlass)).setChecked(DropMod.liquidGlass()));
+        items.add(UItem.asShadow(getString(R.string.DropModLiquidGlassInfo)));
+        items.add(UItem.asCheck(GLASS_TOGGLE, getString(R.string.DropModGlassToggle)).setChecked(DropMod.glassEnabled()));
+        items.add(UItem.asShadow(getString(R.string.DropModGlassInfo)));
+        if (!DropMod.glassEnabled()) {
             return;
         }
-        items.add(UItem.asHeader(getString(R.string.ShuzaModGlassOpacity)));
-        items.add(UItem.asIntSlideView(1, 0, ShuzaMod.glassOpacity(), 100, v -> v + "%", v -> setGlassInt("glass_opacity", v, false)));
-        items.add(UItem.asHeader(getString(R.string.ShuzaModBackgroundBlur)));
-        items.add(UItem.asIntSlideView(1, 0, ShuzaMod.backgroundBlur(), 100, v -> v + "%", v -> setGlassInt("glass_blur", v, true)));
-        items.add(UItem.asHeader(getString(R.string.ShuzaModBackgroundDim)));
-        items.add(UItem.asIntSlideView(1, 0, ShuzaMod.backgroundDim(), 100, v -> v + "%", v -> setGlassInt("glass_dim", v, true)));
-        if (!ShuzaMod.hasCustomBackground()) {
-            items.add(UItem.asCheck(GLASS_ANIMATED, getString(R.string.ShuzaModGlassAnimated)).setChecked(ShuzaMod.prefs().getBoolean("glass_animated", false)));
+        items.add(UItem.asHeader(getString(R.string.DropModGlassOpacity)));
+        items.add(UItem.asIntSlideView(1, 0, DropMod.glassOpacity(), 100, v -> v + "%", v -> setGlassInt("glass_opacity", v, false)));
+        items.add(UItem.asHeader(getString(R.string.DropModBackgroundBlur)));
+        items.add(UItem.asIntSlideView(1, 0, DropMod.backgroundBlur(), 100, v -> v + "%", v -> setGlassInt("glass_blur", v, true)));
+        items.add(UItem.asHeader(getString(R.string.DropModBackgroundDim)));
+        items.add(UItem.asIntSlideView(1, 0, DropMod.backgroundDim(), 100, v -> v + "%", v -> setGlassInt("glass_dim", v, true)));
+        if (!DropMod.hasCustomBackground()) {
+            items.add(UItem.asCheck(GLASS_ANIMATED, getString(R.string.DropModGlassAnimated)).setChecked(DropMod.prefs().getBoolean("glass_animated", false)));
         }
         items.add(UItem.asShadow(null));
-        items.add(UItem.asButton(GLASS_PICK, R.drawable.msg_photos, getString(ShuzaMod.hasCustomBackground() ? R.string.ShuzaModBackgroundChange : R.string.ShuzaModBackgroundPick)).accent());
-        if (ShuzaMod.hasCustomBackground()) {
-            items.add(UItem.asButton(GLASS_RESET, R.drawable.msg_reset, getString(R.string.ShuzaModBackgroundDefault)));
+        items.add(UItem.asButton(GLASS_PICK, R.drawable.msg_photos, getString(DropMod.hasCustomBackground() ? R.string.DropModBackgroundChange : R.string.DropModBackgroundPick)).accent());
+        if (DropMod.hasCustomBackground()) {
+            items.add(UItem.asButton(GLASS_RESET, R.drawable.msg_reset, getString(R.string.DropModBackgroundDefault)));
         }
-        items.add(UItem.asShadow(getString(R.string.ShuzaModBackgroundInfo)));
+        items.add(UItem.asShadow(getString(R.string.DropModBackgroundInfo)));
     }
 
     private void fillLook(ArrayList<UItem> items) {
-        items.add(UItem.asHeader(getString(R.string.ShuzaModLookTextSize)));
+        items.add(UItem.asHeader(getString(R.string.DropModLookTextSize)));
         items.add(UItem.asIntSlideView(1, 12, org.telegram.messenger.SharedConfig.fontSize, 30, v -> String.valueOf(v), this::setTextSize));
-        items.add(UItem.asHeader(getString(R.string.ShuzaModLookBubbles)));
+        items.add(UItem.asHeader(getString(R.string.DropModLookBubbles)));
         items.add(UItem.asIntSlideView(1, 0, org.telegram.messenger.SharedConfig.bubbleRadius, 17, v -> String.valueOf(v), this::setBubbleRadius));
-        items.add(UItem.asShadow(getString(R.string.ShuzaModLookSizesInfo)));
-        items.add(UItem.asHeader(getString(R.string.ShuzaModLookFont)));
-        String current = ShuzaMod.fontName();
-        for (int i = 0; i < ShuzaMod.FONTS.length; i++) {
-            String title = i == 0 ? getString(R.string.ShuzaModLookFontSystem) : ShuzaMod.FONTS[i][1];
-            items.add(UItem.asRadio(FONT_BASE + i, title).setChecked(current.equals(ShuzaMod.FONTS[i][0])));
+        items.add(UItem.asShadow(getString(R.string.DropModLookSizesInfo)));
+        items.add(UItem.asHeader(getString(R.string.DropModLookFont)));
+        String current = DropMod.fontName();
+        for (int i = 0; i < DropMod.FONTS.length; i++) {
+            String title = i == 0 ? getString(R.string.DropModLookFontSystem) : DropMod.FONTS[i][1];
+            items.add(UItem.asRadio(FONT_BASE + i, title).setChecked(current.equals(DropMod.FONTS[i][0])));
         }
         if (fontChanged) {
-            items.add(UItem.asButton(LOOK_RESTART, R.drawable.msg_retry, getString(R.string.ShuzaModLookRestart)).accent());
+            items.add(UItem.asButton(LOOK_RESTART, R.drawable.msg_retry, getString(R.string.DropModLookRestart)).accent());
         }
-        items.add(UItem.asShadow(getString(R.string.ShuzaModLookFontInfo)));
-        items.add(UItem.asButton(LOOK_ICONS, R.drawable.msg_customize, getString(R.string.ShuzaModLookIcons)));
-        items.add(UItem.asShadow(getString(R.string.ShuzaModLookIconsInfo)));
+        items.add(UItem.asShadow(getString(R.string.DropModLookFontInfo)));
+        items.add(UItem.asButton(LOOK_ICONS, R.drawable.msg_customize, getString(R.string.DropModLookIcons)));
+        items.add(UItem.asShadow(getString(R.string.DropModLookIconsInfo)));
     }
 
     private void fillOther(ArrayList<UItem> items) {
-        items.add(UItem.asHeader(getString(R.string.ShuzaModOtherTitle)));
-        items.add(UItem.asCheck(OTHER_KEEPALIVE, getString(R.string.ShuzaModKeepAlive)).setChecked(keepAliveEnabled()));
-        items.add(UItem.asCheck(OTHER_CALLS, getString(R.string.ShuzaModConfirmCalls)).setChecked(ShuzaMod.prefs().getBoolean("confirm_calls", true)));
-        items.add(UItem.asCheck(OTHER_BADGES, getString(R.string.ShuzaModBadges)).setChecked(ShuzaMod.prefs().getBoolean("show_badges", true)));
-        items.add(UItem.asShadow(getString(R.string.ShuzaModOtherInfo)));
-        items.add(UItem.asHeader(getString(R.string.ShuzaModBackupHeader)));
-        items.add(UItem.asButton(OTHER_EXPORT, R.drawable.msg_download, getString(R.string.ShuzaModBackupExport)));
-        items.add(UItem.asButton(OTHER_IMPORT, R.drawable.msg_reset, getString(R.string.ShuzaModBackupImport)));
-        items.add(UItem.asShadow(getString(R.string.ShuzaModBackupInfo)));
+        items.add(UItem.asHeader(getString(R.string.DropModOtherTitle)));
+        items.add(UItem.asCheck(OTHER_KEEPALIVE, getString(R.string.DropModKeepAlive)).setChecked(keepAliveEnabled()));
+        items.add(UItem.asCheck(OTHER_CALLS, getString(R.string.DropModConfirmCalls)).setChecked(DropMod.prefs().getBoolean("confirm_calls", true)));
+        items.add(UItem.asCheck(OTHER_BADGES, getString(R.string.DropModBadges)).setChecked(DropMod.prefs().getBoolean("show_badges", true)));
+        items.add(UItem.asShadow(getString(R.string.DropModOtherInfo)));
+        items.add(UItem.asHeader(getString(R.string.DropModBackupHeader)));
+        items.add(UItem.asButton(OTHER_EXPORT, R.drawable.msg_download, getString(R.string.DropModBackupExport)));
+        items.add(UItem.asButton(OTHER_IMPORT, R.drawable.msg_reset, getString(R.string.DropModBackupImport)));
+        items.add(UItem.asShadow(getString(R.string.DropModBackupInfo)));
     }
 
     private static boolean keepAliveEnabled() {
@@ -217,88 +217,88 @@ public class ShuzaModSettingsActivity extends UniversalFragment {
     }
 
     private void fillGhost(ArrayList<UItem> items) {
-        items.add(UItem.asHeader(getString(R.string.ShuzaModGhostHeader)));
-        items.add(UItem.asCheck(GHOST_ONLINE, getString(R.string.ShuzaModGhostOnline)).setChecked(ShuzaMod.ghostOnline));
-        items.add(UItem.asCheck(GHOST_TYPING, getString(R.string.ShuzaModGhostTyping)).setChecked(ShuzaMod.ghostTyping));
-        items.add(UItem.asCheck(GHOST_READ, getString(R.string.ShuzaModGhostRead)).setChecked(ShuzaMod.ghostRead));
-        items.add(UItem.asCheck(GHOST_STORIES, getString(R.string.ShuzaModGhostStories)).setChecked(ShuzaMod.ghostStories));
-        items.add(UItem.asCheck(GHOST_SCHEDULED, getString(R.string.ShuzaModGhostScheduled)).setChecked(ShuzaMod.ghostScheduledSend()));
-        items.add(UItem.asShadow(getString(R.string.ShuzaModGhostScheduledInfo)));
+        items.add(UItem.asHeader(getString(R.string.DropModGhostHeader)));
+        items.add(UItem.asCheck(GHOST_ONLINE, getString(R.string.DropModGhostOnline)).setChecked(DropMod.ghostOnline));
+        items.add(UItem.asCheck(GHOST_TYPING, getString(R.string.DropModGhostTyping)).setChecked(DropMod.ghostTyping));
+        items.add(UItem.asCheck(GHOST_READ, getString(R.string.DropModGhostRead)).setChecked(DropMod.ghostRead));
+        items.add(UItem.asCheck(GHOST_STORIES, getString(R.string.DropModGhostStories)).setChecked(DropMod.ghostStories));
+        items.add(UItem.asCheck(GHOST_SCHEDULED, getString(R.string.DropModGhostScheduled)).setChecked(DropMod.ghostScheduledSend()));
+        items.add(UItem.asShadow(getString(R.string.DropModGhostScheduledInfo)));
     }
 
     private void fillMessages(ArrayList<UItem> items) {
-        items.add(UItem.asHeader(getString(R.string.ShuzaModMessagesHeader)));
-        items.add(UItem.asCheck(KEEP_DELETED, getString(R.string.ShuzaModKeepDeleted)).setChecked(ShuzaMod.keepDeleted));
-        items.add(UItem.asCheck(KEEP_EDITS, getString(R.string.ShuzaModKeepEdits)).setChecked(ShuzaMod.keepEdits));
-        items.add(UItem.asShadow(getString(R.string.ShuzaModMessagesInfo)));
-        items.add(UItem.asButton(CLEAR_STORE, R.drawable.msg_delete, getString(R.string.ShuzaModClearStore)).red());
+        items.add(UItem.asHeader(getString(R.string.DropModMessagesHeader)));
+        items.add(UItem.asCheck(KEEP_DELETED, getString(R.string.DropModKeepDeleted)).setChecked(DropMod.keepDeleted));
+        items.add(UItem.asCheck(KEEP_EDITS, getString(R.string.DropModKeepEdits)).setChecked(DropMod.keepEdits));
+        items.add(UItem.asShadow(getString(R.string.DropModMessagesInfo)));
+        items.add(UItem.asButton(CLEAR_STORE, R.drawable.msg_delete, getString(R.string.DropModClearStore)).red());
         items.add(UItem.asShadow(null));
     }
 
     private void fillThemes(ArrayList<UItem> items) {
-        items.add(UItem.asHeader(getString(R.string.ShuzaModThemesHeader)));
+        items.add(UItem.asHeader(getString(R.string.DropModThemesHeader)));
         for (int i = 0; i < THEMES.length; i++) {
             items.add(UItem.asButton(THEME_BASE + i, R.drawable.msg_theme, THEMES[i][1]));
         }
-        items.add(UItem.asShadow(getString(R.string.ShuzaModThemesInfo)));
+        items.add(UItem.asShadow(getString(R.string.DropModThemesInfo)));
     }
 
     private void fillBanner(ArrayList<UItem> items) {
-        boolean has = ShuzaModCloud.hasOwnBanner(currentAccount);
-        items.add(UItem.asShadow(getString(R.string.ShuzaModBannerInfo)));
-        items.add(UItem.asButton(BANNER_PICK, R.drawable.msg_photos, getString(bannerUploading ? R.string.ShuzaModBannerUploading : has ? R.string.ShuzaModBannerChange : R.string.ShuzaModBannerPick)).accent());
+        boolean has = DropModCloud.hasOwnBanner(currentAccount);
+        items.add(UItem.asShadow(getString(R.string.DropModBannerInfo)));
+        items.add(UItem.asButton(BANNER_PICK, R.drawable.msg_photos, getString(bannerUploading ? R.string.DropModBannerUploading : has ? R.string.DropModBannerChange : R.string.DropModBannerPick)).accent());
         if (has) {
-            items.add(UItem.asButton(BANNER_DELETE, R.drawable.msg_delete, getString(R.string.ShuzaModBannerDelete)).red());
+            items.add(UItem.asButton(BANNER_DELETE, R.drawable.msg_delete, getString(R.string.DropModBannerDelete)).red());
         }
         items.add(UItem.asShadow(null));
     }
 
     private void fillCouple(ArrayList<UItem> items) {
-        ShuzaModCloud.Couple couple = ShuzaModCloud.myCouple(currentAccount);
+        DropModCloud.Couple couple = DropModCloud.myCouple(currentAccount);
         if (couple != null) {
-            items.add(UItem.asHeader(getString(R.string.ShuzaModCoupleHeader)));
-            items.add(UItem.asButton(COUPLE_PARTNER, "💞 " + LocaleController.formatString(R.string.ShuzaModCoupleWith, userName(couple.partnerId)),
-                ShuzaModCloud.levelEmoji(couple.days()) + " " + LocaleController.formatPluralString("ShuzaModTogetherDays", couple.days())));
+            items.add(UItem.asHeader(getString(R.string.DropModCoupleHeader)));
+            items.add(UItem.asButton(COUPLE_PARTNER, "💞 " + LocaleController.formatString(R.string.DropModCoupleWith, userName(couple.partnerId)),
+                DropModCloud.levelEmoji(couple.days()) + " " + LocaleController.formatPluralString("DropModTogetherDays", couple.days())));
             boolean blockedByPartner = couple.hidden && couple.hiddenBy != 0 && couple.hiddenBy != getUserConfig().getClientUserId();
-            items.add(UItem.asCheck(COUPLE_VISIBLE, getString(R.string.ShuzaModCoupleVisible)).setChecked(!couple.hidden).setEnabled(!blockedByPartner));
-            items.add(UItem.asShadow(getString(blockedByPartner ? R.string.ShuzaModCoupleHiddenByPartner : R.string.ShuzaModCoupleVisibleInfo)));
-            items.add(UItem.asButton(COUPLE_BREAK, R.drawable.msg_delete, getString(R.string.ShuzaModCoupleBreak)).red());
+            items.add(UItem.asCheck(COUPLE_VISIBLE, getString(R.string.DropModCoupleVisible)).setChecked(!couple.hidden).setEnabled(!blockedByPartner));
+            items.add(UItem.asShadow(getString(blockedByPartner ? R.string.DropModCoupleHiddenByPartner : R.string.DropModCoupleVisibleInfo)));
+            items.add(UItem.asButton(COUPLE_BREAK, R.drawable.msg_delete, getString(R.string.DropModCoupleBreak)).red());
             items.add(UItem.asShadow(null));
         } else {
-            ArrayList<Long> invites = ShuzaModCloud.invites(currentAccount);
+            ArrayList<Long> invites = DropModCloud.invites(currentAccount);
             if (!invites.isEmpty()) {
-                items.add(UItem.asHeader(getString(R.string.ShuzaModCoupleInvitesHeader)));
+                items.add(UItem.asHeader(getString(R.string.DropModCoupleInvitesHeader)));
                 for (int i = 0; i < invites.size() && i < 50; i++) {
-                    items.add(UItem.asButton(INVITE_BASE + i, "💌 " + userName(invites.get(i)), getString(R.string.ShuzaModCoupleInviteShort)));
+                    items.add(UItem.asButton(INVITE_BASE + i, "💌 " + userName(invites.get(i)), getString(R.string.DropModCoupleInviteShort)));
                 }
             }
-            items.add(UItem.asShadow(getString(R.string.ShuzaModCoupleNone)));
+            items.add(UItem.asShadow(getString(R.string.DropModCoupleNone)));
         }
-        ArrayList<Long> ignored = ShuzaModCloud.ignored(currentAccount);
+        ArrayList<Long> ignored = DropModCloud.ignored(currentAccount);
         if (!ignored.isEmpty()) {
-            items.add(UItem.asHeader(getString(R.string.ShuzaModCoupleIgnoredHeader)));
+            items.add(UItem.asHeader(getString(R.string.DropModCoupleIgnoredHeader)));
             for (int i = 0; i < ignored.size() && i < 50; i++) {
                 items.add(UItem.asButton(IGNORED_BASE + i, userName(ignored.get(i))));
             }
-            items.add(UItem.asShadow(getString(R.string.ShuzaModCoupleIgnoredInfo)));
+            items.add(UItem.asShadow(getString(R.string.DropModCoupleIgnoredInfo)));
         }
     }
 
     @Override
     protected void onClick(UItem item, View view, int position, float x, float y) {
         switch (item.id) {
-            case OPEN_GLASS: presentFragment(new ShuzaModSettingsActivity(PAGE_GLASS)); return;
-            case OPEN_GHOST: presentFragment(new ShuzaModSettingsActivity(PAGE_GHOST)); return;
-            case OPEN_MESSAGES: presentFragment(new ShuzaModSettingsActivity(PAGE_MESSAGES)); return;
-            case OPEN_COUPLE: presentFragment(new ShuzaModSettingsActivity(PAGE_COUPLE)); return;
-            case OPEN_THEMES: presentFragment(new ShuzaModSettingsActivity(PAGE_THEMES)); return;
-            case OPEN_BANNER: presentFragment(new ShuzaModSettingsActivity(PAGE_BANNER)); return;
-            case OPEN_LOOK: presentFragment(new ShuzaModSettingsActivity(PAGE_LOOK)); return;
-            case OPEN_OTHER: presentFragment(new ShuzaModSettingsActivity(PAGE_OTHER)); return;
-            case OPEN_PLUGINS: presentFragment(new ShuzaPluginsActivity()); return;
+            case OPEN_GLASS: presentFragment(new DropModSettingsActivity(PAGE_GLASS)); return;
+            case OPEN_GHOST: presentFragment(new DropModSettingsActivity(PAGE_GHOST)); return;
+            case OPEN_MESSAGES: presentFragment(new DropModSettingsActivity(PAGE_MESSAGES)); return;
+            case OPEN_COUPLE: presentFragment(new DropModSettingsActivity(PAGE_COUPLE)); return;
+            case OPEN_THEMES: presentFragment(new DropModSettingsActivity(PAGE_THEMES)); return;
+            case OPEN_BANNER: presentFragment(new DropModSettingsActivity(PAGE_BANNER)); return;
+            case OPEN_LOOK: presentFragment(new DropModSettingsActivity(PAGE_LOOK)); return;
+            case OPEN_OTHER: presentFragment(new DropModSettingsActivity(PAGE_OTHER)); return;
+            case OPEN_PLUGINS: presentFragment(new DropPluginsActivity()); return;
             case PLUGIN_INSTALL: pickImageOrFile(); return;
             case GLASS_ANIMATED:
-                ShuzaMod.prefs().edit().putBoolean("glass_animated", !ShuzaMod.prefs().getBoolean("glass_animated", false)).apply();
+                DropMod.prefs().edit().putBoolean("glass_animated", !DropMod.prefs().getBoolean("glass_animated", false)).apply();
                 glassChanged(false);
                 return;
             case LOOK_ICONS: presentFragment(new ThemeActivity(ThemeActivity.THEME_TYPE_BASIC)); return;
@@ -315,9 +315,9 @@ public class ShuzaModSettingsActivity extends UniversalFragment {
                 refresh();
                 return;
             }
-            case OTHER_CALLS: ShuzaMod.prefs().edit().putBoolean("confirm_calls", !ShuzaMod.prefs().getBoolean("confirm_calls", true)).apply(); refresh(); return;
+            case OTHER_CALLS: DropMod.prefs().edit().putBoolean("confirm_calls", !DropMod.prefs().getBoolean("confirm_calls", true)).apply(); refresh(); return;
             case OTHER_BADGES:
-                ShuzaMod.prefs().edit().putBoolean("show_badges", !ShuzaMod.prefs().getBoolean("show_badges", true)).apply();
+                DropMod.prefs().edit().putBoolean("show_badges", !DropMod.prefs().getBoolean("show_badges", true)).apply();
                 getNotificationCenter().postNotificationName(org.telegram.messenger.NotificationCenter.updateInterfaces, org.telegram.messenger.MessagesController.UPDATE_MASK_NAME);
                 refresh();
                 return;
@@ -342,34 +342,34 @@ public class ShuzaModSettingsActivity extends UniversalFragment {
                     FileLog.e(e);
                 }
                 return;
-            case CHECK_UPDATE: ShuzaModUpdater.check(getParentActivity(), true); return;
+            case CHECK_UPDATE: DropModUpdater.check(getParentActivity(), true); return;
             case GLASS_TOGGLE:
-                ShuzaMod.prefs().edit().putBoolean("app_bg_glass", !ShuzaMod.glassEnabled()).apply();
+                DropMod.prefs().edit().putBoolean("app_bg_glass", !DropMod.glassEnabled()).apply();
                 glassChanged(false);
                 return;
             case GLASS_LIQUID:
-                ShuzaMod.prefs().edit().putBoolean("liquid_glass", !ShuzaMod.liquidGlass()).apply();
-                confirm(getString(R.string.ShuzaModLiquidGlass), getString(R.string.ShuzaModRestartApply), getString(R.string.ShuzaModRestartButton), this::restartApp);
+                DropMod.prefs().edit().putBoolean("liquid_glass", !DropMod.liquidGlass()).apply();
+                confirm(getString(R.string.DropModLiquidGlass), getString(R.string.DropModRestartApply), getString(R.string.DropModRestartButton), this::restartApp);
                 refresh();
                 return;
             case GLASS_PICK: pickImage(REQUEST_BACKGROUND); return;
             case GLASS_RESET:
                 Utilities.globalQueue.postRunnable(() -> {
-                    ShuzaMod.resetBackground();
+                    DropMod.resetBackground();
                     AndroidUtilities.runOnUIThread(() -> glassChanged(false));
                 });
                 return;
-            case GHOST_ONLINE: toggle("ghost_online", !ShuzaMod.ghostOnline); return;
-            case GHOST_TYPING: toggle("ghost_typing", !ShuzaMod.ghostTyping); return;
-            case GHOST_READ: toggle("ghost_read", !ShuzaMod.ghostRead); return;
-            case GHOST_STORIES: toggle("ghost_stories", !ShuzaMod.ghostStories); return;
-            case GHOST_SCHEDULED: toggle("ghost_scheduled", !ShuzaMod.ghostScheduledSend()); return;
-            case KEEP_DELETED: toggle("keep_deleted", !ShuzaMod.keepDeleted); return;
-            case KEEP_EDITS: toggle("keep_edits", !ShuzaMod.keepEdits); return;
+            case GHOST_ONLINE: toggle("ghost_online", !DropMod.ghostOnline); return;
+            case GHOST_TYPING: toggle("ghost_typing", !DropMod.ghostTyping); return;
+            case GHOST_READ: toggle("ghost_read", !DropMod.ghostRead); return;
+            case GHOST_STORIES: toggle("ghost_stories", !DropMod.ghostStories); return;
+            case GHOST_SCHEDULED: toggle("ghost_scheduled", !DropMod.ghostScheduledSend()); return;
+            case KEEP_DELETED: toggle("keep_deleted", !DropMod.keepDeleted); return;
+            case KEEP_EDITS: toggle("keep_edits", !DropMod.keepEdits); return;
             case CLEAR_STORE:
-                confirm(getString(R.string.ShuzaModClearStore), getString(R.string.ShuzaModClearStoreConfirm), getString(R.string.Delete), () -> {
-                    ShuzaMod.clearStore();
-                    BulletinFactory.of(this).createSimpleBulletin(R.raw.done, getString(R.string.ShuzaModCleared)).show();
+                confirm(getString(R.string.DropModClearStore), getString(R.string.DropModClearStoreConfirm), getString(R.string.Delete), () -> {
+                    DropMod.clearStore();
+                    BulletinFactory.of(this).createSimpleBulletin(R.raw.done, getString(R.string.DropModCleared)).show();
                 });
                 return;
             case BANNER_PICK:
@@ -377,9 +377,9 @@ public class ShuzaModSettingsActivity extends UniversalFragment {
                     pickImage(REQUEST_BANNER);
                 }
                 return;
-            case BANNER_DELETE: ShuzaModCloud.deleteBanner(currentAccount, this::refresh); return;
+            case BANNER_DELETE: DropModCloud.deleteBanner(currentAccount, this::refresh); return;
             case COUPLE_PARTNER: {
-                ShuzaModCloud.Couple c = ShuzaModCloud.myCouple(currentAccount);
+                DropModCloud.Couple c = DropModCloud.myCouple(currentAccount);
                 if (c != null) {
                     Bundle args = new Bundle();
                     args.putLong("user_id", c.partnerId);
@@ -388,45 +388,45 @@ public class ShuzaModSettingsActivity extends UniversalFragment {
                 return;
             }
             case COUPLE_VISIBLE: {
-                ShuzaModCloud.Couple c = ShuzaModCloud.myCouple(currentAccount);
+                DropModCloud.Couple c = DropModCloud.myCouple(currentAccount);
                 if (c == null) {
                     return;
                 }
                 if (!c.hidden) {
-                    confirm(getString(R.string.ShuzaModCoupleVisible), getString(R.string.ShuzaModCoupleHideConfirm), getString(R.string.ShuzaModCoupleHide),
-                        () -> ShuzaModCloud.setVisible(currentAccount, false, this::refreshCouple));
+                    confirm(getString(R.string.DropModCoupleVisible), getString(R.string.DropModCoupleHideConfirm), getString(R.string.DropModCoupleHide),
+                        () -> DropModCloud.setVisible(currentAccount, false, this::refreshCouple));
                 } else {
-                    ShuzaModCloud.setVisible(currentAccount, true, this::refreshCouple);
+                    DropModCloud.setVisible(currentAccount, true, this::refreshCouple);
                 }
                 return;
             }
             case COUPLE_BREAK:
-                confirm(getString(R.string.ShuzaModCoupleBreak), getString(R.string.ShuzaModCoupleBreakConfirm), getString(R.string.ShuzaModCoupleBreak),
-                    () -> ShuzaModCloud.breakUp(currentAccount, this::refreshCouple));
+                confirm(getString(R.string.DropModCoupleBreak), getString(R.string.DropModCoupleBreakConfirm), getString(R.string.DropModCoupleBreak),
+                    () -> DropModCloud.breakUp(currentAccount, this::refreshCouple));
                 return;
         }
-        if (item.id >= FONT_BASE && item.id < FONT_BASE + ShuzaMod.FONTS.length) {
-            String name = ShuzaMod.FONTS[item.id - FONT_BASE][0];
-            if (!name.equals(ShuzaMod.fontName())) {
-                ShuzaMod.prefs().edit().putString("font", name).apply();
+        if (item.id >= FONT_BASE && item.id < FONT_BASE + DropMod.FONTS.length) {
+            String name = DropMod.FONTS[item.id - FONT_BASE][0];
+            if (!name.equals(DropMod.fontName())) {
+                DropMod.prefs().edit().putString("font", name).apply();
                 fontChanged = true;
                 refresh();
             }
             return;
         }
         if (item.id >= INVITE_BASE && item.id < INVITE_BASE + 50) {
-            ArrayList<Long> invites = ShuzaModCloud.invites(currentAccount);
+            ArrayList<Long> invites = DropModCloud.invites(currentAccount);
             int index = item.id - INVITE_BASE;
             if (index < invites.size()) {
-                ShuzaModCloud.showInvite(getParentActivity(), currentAccount, invites.get(index));
+                DropModCloud.showInvite(getParentActivity(), currentAccount, invites.get(index));
             }
         } else if (item.id >= IGNORED_BASE && item.id < IGNORED_BASE + 50) {
-            ArrayList<Long> ignored = ShuzaModCloud.ignored(currentAccount);
+            ArrayList<Long> ignored = DropModCloud.ignored(currentAccount);
             int index = item.id - IGNORED_BASE;
             if (index < ignored.size()) {
                 long id = ignored.get(index);
-                confirm(userName(id), getString(R.string.ShuzaModCoupleUnignoreConfirm), getString(R.string.ShuzaModCoupleUnignore),
-                    () -> ShuzaModCloud.unignore(currentAccount, id, this::refreshCouple));
+                confirm(userName(id), getString(R.string.DropModCoupleUnignoreConfirm), getString(R.string.DropModCoupleUnignore),
+                    () -> DropModCloud.unignore(currentAccount, id, this::refreshCouple));
             }
         } else if (item.id >= THEME_BASE && item.id < THEME_BASE + THEMES.length) {
             applyTheme(THEMES[item.id - THEME_BASE]);
@@ -481,7 +481,7 @@ public class ShuzaModSettingsActivity extends UniversalFragment {
             final boolean ok = result != null && !result.startsWith("error");
             AndroidUtilities.runOnUIThread(() -> {
                 BulletinFactory.of(this).createSimpleBulletin(ok ? R.raw.done : R.raw.error,
-                        getString(ok ? R.string.ShuzaModPluginInstalled : R.string.ShuzaModPluginInstallError)).show();
+                        getString(ok ? R.string.DropModPluginInstalled : R.string.DropModPluginInstallError)).show();
             });
         });
     }
@@ -512,7 +512,7 @@ public class ShuzaModSettingsActivity extends UniversalFragment {
                 try {
                     if (requestCode == REQUEST_EXPORT) {
                         try (java.io.OutputStream out = ApplicationLoader.applicationContext.getContentResolver().openOutputStream(uri)) {
-                            out.write(ShuzaMod.exportBackup().getBytes("UTF-8"));
+                            out.write(DropMod.exportBackup().getBytes("UTF-8"));
                         }
                         ok = true;
                     } else {
@@ -524,7 +524,7 @@ public class ShuzaModSettingsActivity extends UniversalFragment {
                                 buffer.write(chunk, 0, n);
                             }
                         }
-                        ok = ShuzaMod.importBackup(buffer.toString("UTF-8"));
+                        ok = DropMod.importBackup(buffer.toString("UTF-8"));
                     }
                 } catch (Exception e) {
                     FileLog.e(e);
@@ -532,7 +532,7 @@ public class ShuzaModSettingsActivity extends UniversalFragment {
                 }
                 final boolean result = ok;
                 AndroidUtilities.runOnUIThread(() -> {
-                    BulletinFactory.of(this).createSimpleBulletin(result ? R.raw.done : R.raw.error, getString(result ? (requestCode == REQUEST_EXPORT ? R.string.ShuzaModBackupSaved : R.string.ShuzaModBackupRestored) : R.string.ShuzaModBackupFailed)).show();
+                    BulletinFactory.of(this).createSimpleBulletin(result ? R.raw.done : R.raw.error, getString(result ? (requestCode == REQUEST_EXPORT ? R.string.DropModBackupSaved : R.string.DropModBackupRestored) : R.string.DropModBackupFailed)).show();
                     if (result && requestCode == REQUEST_IMPORT) {
                         glassChanged(false);
                     }
@@ -542,7 +542,7 @@ public class ShuzaModSettingsActivity extends UniversalFragment {
         }
         if (requestCode == REQUEST_BACKGROUND) {
             Utilities.globalQueue.postRunnable(() -> {
-                boolean ok = ShuzaMod.setBackground(uri);
+                boolean ok = DropMod.setBackground(uri);
                 AndroidUtilities.runOnUIThread(() -> {
                     if (ok) {
                         glassChanged(false);
@@ -552,10 +552,10 @@ public class ShuzaModSettingsActivity extends UniversalFragment {
         } else if (requestCode == REQUEST_BANNER) {
             bannerUploading = true;
             refresh();
-            ShuzaModCloud.uploadBanner(currentAccount, uri, ok -> {
+            DropModCloud.uploadBanner(currentAccount, uri, ok -> {
                 bannerUploading = false;
                 refresh();
-                BulletinFactory.of(this).createSimpleBulletin(ok ? R.raw.done : R.raw.error, getString(ok ? R.string.ShuzaModBannerDone : R.string.ShuzaModUpdateError)).show();
+                BulletinFactory.of(this).createSimpleBulletin(ok ? R.raw.done : R.raw.error, getString(ok ? R.string.DropModBannerDone : R.string.DropModUpdateError)).show();
             });
         }
     }
@@ -565,7 +565,7 @@ public class ShuzaModSettingsActivity extends UniversalFragment {
     private Runnable pendingGlass;
 
     private void setGlassInt(String key, int value, boolean rerender) {
-        ShuzaMod.prefs().edit().putInt(key, value).apply();
+        DropMod.prefs().edit().putInt(key, value).apply();
         if (pendingGlass != null) {
             AndroidUtilities.cancelRunOnUIThread(pendingGlass);
         }
@@ -573,7 +573,7 @@ public class ShuzaModSettingsActivity extends UniversalFragment {
             pendingGlass = null;
             if (rerender) {
                 Utilities.globalQueue.postRunnable(() -> {
-                    ShuzaMod.renderBackground();
+                    DropMod.renderBackground();
                     AndroidUtilities.runOnUIThread(() -> glassChanged(true));
                 });
             } else {
@@ -585,7 +585,7 @@ public class ShuzaModSettingsActivity extends UniversalFragment {
 
     // Recolors every open screen so the new glass settings show everywhere.
     private void glassChanged(boolean keepList) {
-        ShuzaMod.updateGlassState();
+        DropMod.updateGlassState();
         Theme.reloadAllResources(getParentActivity());
         if (getParentActivity() != null) {
             getParentActivity().getWindow().getDecorView().invalidate();
@@ -612,7 +612,7 @@ public class ShuzaModSettingsActivity extends UniversalFragment {
     }
 
     private void toggle(String key, boolean value) {
-        ShuzaMod.set(key, value);
+        DropMod.set(key, value);
         refresh();
     }
 
@@ -623,7 +623,7 @@ public class ShuzaModSettingsActivity extends UniversalFragment {
     }
 
     private void refreshCouple() {
-        ShuzaModCloud.checkMe(getParentActivity(), currentAccount, true);
+        DropModCloud.checkMe(getParentActivity(), currentAccount, true);
         AndroidUtilities.runOnUIThread(this::refresh, 1500);
     }
 
@@ -631,8 +631,8 @@ public class ShuzaModSettingsActivity extends UniversalFragment {
     public void onResume() {
         super.onResume();
         if (page == PAGE_HUB || page == PAGE_COUPLE || page == PAGE_BANNER) {
-            ShuzaModCloud.checkMe(getParentActivity(), currentAccount, true);
-            ShuzaModCloud.coupleFor(currentAccount, getUserConfig().getClientUserId());
+            DropModCloud.checkMe(getParentActivity(), currentAccount, true);
+            DropModCloud.coupleFor(currentAccount, getUserConfig().getClientUserId());
             AndroidUtilities.runOnUIThread(this::refresh, 1500);
         } else {
             refresh();

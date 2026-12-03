@@ -18,12 +18,12 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.concurrent.ConcurrentHashMap;
 
-// DropGram cloud at https://shuzagram.com/mod/api: couples, visible to
+// DropGram cloud at https://dropgrams.com/mod/api: couples, visible to
 // every mod user. A couple appears only after the invited person accepts in
 // their own app; invitations can be ignored per sender.
-public class ShuzaModCloud {
+public class DropModCloud {
 
-    public static final String API = "https://shuzagram.com/mod/api";
+    public static final String API = "https://dropgrams.com/mod/api";
     private static final long PROFILE_TTL = 10 * 60 * 1000L;
     private static final long ME_INTERVAL = 5 * 60 * 1000L;
 
@@ -57,7 +57,7 @@ public class ShuzaModCloud {
     }
 
     public static String token(int account) {
-        return ShuzaMod.prefs().getString(tokenKey(account), null);
+        return DropMod.prefs().getString(tokenKey(account), null);
     }
 
     // Runs onReady (on a background thread) once the account has a token.
@@ -74,7 +74,7 @@ public class ShuzaModCloud {
                     if (TextUtils.isEmpty(token)) {
                         return;
                     }
-                    ShuzaMod.prefs().edit().putString(tokenKey(account), token).apply();
+                    DropMod.prefs().edit().putString(tokenKey(account), token).apply();
                 }
                 onReady.run();
             } catch (Exception e) {
@@ -117,7 +117,7 @@ public class ShuzaModCloud {
     private static final HashSet<Long> pendingIds = new HashSet<>();
 
     // Cached couple of any user; starts a background refresh when stale and
-    // posts shuzaModCoupleUpdated when the answer arrives.
+    // posts dropModCoupleUpdated when the answer arrives.
     public static Couple coupleFor(int account, long userId) {
         if (userId <= 0) {
             return null;
@@ -167,7 +167,7 @@ public class ShuzaModCloud {
                     }
                 }
                 AndroidUtilities.runOnUIThread(() -> {
-                    NotificationCenter.getInstance(account).postNotificationName(NotificationCenter.shuzaModCoupleUpdated);
+                    NotificationCenter.getInstance(account).postNotificationName(NotificationCenter.dropModCoupleUpdated);
                     // Names in the chat list pick up the DropGram badge.
                     NotificationCenter.getInstance(account).postNotificationName(NotificationCenter.updateInterfaces, MessagesController.UPDATE_MASK_NAME);
                 });
@@ -241,7 +241,7 @@ public class ShuzaModCloud {
                 invites.put(account, inv);
                 ignored.put(account, ign);
                 AndroidUtilities.runOnUIThread(() -> {
-                    NotificationCenter.getInstance(account).postNotificationName(NotificationCenter.shuzaModCoupleUpdated);
+                    NotificationCenter.getInstance(account).postNotificationName(NotificationCenter.dropModCoupleUpdated);
                     if (activity == null || activity.isFinishing() || myCouple(account) != null) {
                         return;
                     }
@@ -263,11 +263,11 @@ public class ShuzaModCloud {
         TLRPC.User from = MessagesController.getInstance(account).getUser(fromId);
         String name = from != null ? UserObject.getUserName(from) : String.valueOf(fromId);
         AlertDialog.Builder builder = new AlertDialog.Builder(activity);
-        builder.setTitle(LocaleController.getString(R.string.ShuzaModCoupleInviteTitle));
-        builder.setMessage(LocaleController.formatString(R.string.ShuzaModCoupleInviteText, name));
-        builder.setPositiveButton(LocaleController.getString(R.string.ShuzaModCoupleAccept), (d, w) -> accept(account, fromId, () -> checkMe(activity, account, true)));
-        builder.setNegativeButton(LocaleController.getString(R.string.ShuzaModCoupleDecline), (d, w) -> decline(account, fromId, null));
-        builder.setNeutralButton(LocaleController.getString(R.string.ShuzaModCoupleIgnore), (d, w) -> ignore(account, fromId, null));
+        builder.setTitle(LocaleController.getString(R.string.DropModCoupleInviteTitle));
+        builder.setMessage(LocaleController.formatString(R.string.DropModCoupleInviteText, name));
+        builder.setPositiveButton(LocaleController.getString(R.string.DropModCoupleAccept), (d, w) -> accept(account, fromId, () -> checkMe(activity, account, true)));
+        builder.setNegativeButton(LocaleController.getString(R.string.DropModCoupleDecline), (d, w) -> decline(account, fromId, null));
+        builder.setNeutralButton(LocaleController.getString(R.string.DropModCoupleIgnore), (d, w) -> ignore(account, fromId, null));
         builder.show();
     }
 
@@ -299,7 +299,7 @@ public class ShuzaModCloud {
             try {
                 call(account, "POST", "/couple/visibility", new JSONObject().put("visible", visible), true);
                 if (!visible && couple != null) {
-                    sendToPartner(account, couple.partnerId, LocaleController.getString(R.string.ShuzaModCoupleHiddenMessage));
+                    sendToPartner(account, couple.partnerId, LocaleController.getString(R.string.DropModCoupleHiddenMessage));
                 }
             } catch (Exception e) {
                 FileLog.e(e);
@@ -314,7 +314,7 @@ public class ShuzaModCloud {
             try {
                 call(account, "POST", "/couple/break", new JSONObject(), true);
                 if (couple != null) {
-                    sendToPartner(account, couple.partnerId, LocaleController.getString(R.string.ShuzaModCoupleBrokeMessage));
+                    sendToPartner(account, couple.partnerId, LocaleController.getString(R.string.DropModCoupleBrokeMessage));
                 }
             } catch (Exception e) {
                 FileLog.e(e);
@@ -339,7 +339,7 @@ public class ShuzaModCloud {
         meChecked.remove(account);
         checkMe(null, account, true);
         AndroidUtilities.runOnUIThread(() -> {
-            NotificationCenter.getInstance(account).postNotificationName(NotificationCenter.shuzaModCoupleUpdated);
+            NotificationCenter.getInstance(account).postNotificationName(NotificationCenter.dropModCoupleUpdated);
             if (onDone != null) {
                 onDone.run();
             }
@@ -354,7 +354,7 @@ public class ShuzaModCloud {
     // A small mark after the names of people who use the mod.
 
     public static boolean isModUser(int account, long userId) {
-        if (userId <= 0 || !ShuzaMod.prefs().getBoolean("show_badges", true)) {
+        if (userId <= 0 || !DropMod.prefs().getBoolean("show_badges", true)) {
             return false;
         }
         Couple profile = coupleFor(account, userId);
@@ -416,7 +416,7 @@ public class ShuzaModCloud {
     // --- banners ------------------------------------------------------------------
     // A wide picture in the profile header, seen by every mod user.
 
-    public static final String BANNERS = "https://shuzagram.com/mod/banners/";
+    public static final String BANNERS = "https://dropgrams.com/mod/banners/";
     private static final android.util.LruCache<String, android.graphics.Bitmap> bannerCache = new android.util.LruCache<String, android.graphics.Bitmap>(24 * 1024 * 1024) {
         @Override
         protected int sizeOf(String key, android.graphics.Bitmap value) {
@@ -442,7 +442,7 @@ public class ShuzaModCloud {
         }
         Utilities.globalQueue.postRunnable(() -> {
             try {
-                java.io.File dir = new java.io.File(ApplicationLoader.applicationContext.getCacheDir(), "shuzamod_banners");
+                java.io.File dir = new java.io.File(ApplicationLoader.applicationContext.getCacheDir(), "dropmod_banners");
                 dir.mkdirs();
                 java.io.File file = new java.io.File(dir, key + ".jpg");
                 if (!file.exists()) {
@@ -460,7 +460,7 @@ public class ShuzaModCloud {
                 android.graphics.Bitmap loaded = android.graphics.BitmapFactory.decodeFile(file.getAbsolutePath());
                 if (loaded != null) {
                     bannerCache.put(key, loaded);
-                    AndroidUtilities.runOnUIThread(() -> NotificationCenter.getInstance(account).postNotificationName(NotificationCenter.shuzaModCoupleUpdated));
+                    AndroidUtilities.runOnUIThread(() -> NotificationCenter.getInstance(account).postNotificationName(NotificationCenter.dropModCoupleUpdated));
                 }
             } catch (Exception e) {
                 FileLog.e(e);
@@ -585,7 +585,7 @@ public class ShuzaModCloud {
         }
         int code = connection.getResponseCode();
         if (code == 401) {
-            ShuzaMod.prefs().edit().remove(tokenKey(account)).apply();
+            DropMod.prefs().edit().remove(tokenKey(account)).apply();
         }
         InputStream stream = code < 400 ? connection.getInputStream() : connection.getErrorStream();
         if (stream == null) {

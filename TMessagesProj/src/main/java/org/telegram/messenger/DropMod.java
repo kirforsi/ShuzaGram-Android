@@ -23,9 +23,9 @@ import java.util.concurrent.ConcurrentHashMap;
 // DropGram settings and local store: ghost mode filters outgoing requests,
 // deleted messages and edit history are kept in a separate database so the
 // Telegram cache itself stays untouched.
-public class ShuzaMod {
+public class DropMod {
 
-    public static final String PREFS = "shuzamod";
+    public static final String PREFS = "dropmod";
 
     public static boolean ghostOnline;
     public static boolean ghostTyping;
@@ -40,7 +40,7 @@ public class ShuzaMod {
         if (loaded) {
             return;
         }
-        synchronized (ShuzaMod.class) {
+        synchronized (DropMod.class) {
             if (loaded) {
                 return;
             }
@@ -108,11 +108,11 @@ public class ShuzaMod {
     // so every screen looks like frosted glass over it.
 
     public static File backgroundOriginal() {
-        return new File(ApplicationLoader.getFilesDirFixed(), "shuzamod_bg_original.jpg");
+        return new File(ApplicationLoader.getFilesDirFixed(), "dropmod_bg_original.jpg");
     }
 
     public static File backgroundFile() {
-        return new File(ApplicationLoader.getFilesDirFixed(), "shuzamod_bg.jpg");
+        return new File(ApplicationLoader.getFilesDirFixed(), "dropmod_bg.jpg");
     }
 
     public static boolean hasCustomBackground() {
@@ -126,9 +126,9 @@ public class ShuzaMod {
         }
         try {
             org.telegram.ui.ActionBar.AlertDialog.Builder b = new org.telegram.ui.ActionBar.AlertDialog.Builder(activity);
-            b.setTitle(LocaleController.getString(R.string.ShuzaModPluginInstall));
-            b.setMessage(fileName + "\n\n" + LocaleController.getString(R.string.ShuzaModPluginWarning));
-            b.setPositiveButton(LocaleController.getString(R.string.ShuzaModPluginInstall), (d, w) -> Utilities.globalQueue.postRunnable(() -> {
+            b.setTitle(LocaleController.getString(R.string.DropModPluginInstall));
+            b.setMessage(fileName + "\n\n" + LocaleController.getString(R.string.DropModPluginWarning));
+            b.setPositiveButton(LocaleController.getString(R.string.DropModPluginInstall), (d, w) -> Utilities.globalQueue.postRunnable(() -> {
                 String result;
                 try {
                     java.io.File dir = new java.io.File(ApplicationLoader.getFilesDirFixed(), "plugins");
@@ -151,7 +151,7 @@ public class ShuzaMod {
                     org.telegram.ui.ActionBar.BaseFragment f = org.telegram.ui.LaunchActivity.getSafeLastFragment();
                     if (f != null) {
                         org.telegram.ui.Components.BulletinFactory.of(f).createSimpleBulletin(ok ? R.raw.done : R.raw.error,
-                                LocaleController.getString(ok ? R.string.ShuzaModPluginInstalled : R.string.ShuzaModPluginInstallError)).show();
+                                LocaleController.getString(ok ? R.string.DropModPluginInstalled : R.string.DropModPluginInstallError)).show();
                     }
                 });
             }));
@@ -384,7 +384,7 @@ public class ShuzaMod {
         renderBackground();
     }
 
-    // Fonts bundled in assets/shuzafonts (SIL Open Font License). They apply
+    // Fonts bundled in assets/dropfonts (SIL Open Font License). They apply
     // to message text, the chat list and bold text after a restart.
     public static final String[][] FONTS = {{"", ""}, {"manrope", "Manrope"}, {"nunito", "Nunito"}, {"montserrat", "Montserrat"}, {"comfortaa", "Comfortaa"}};
     private static android.graphics.Typeface fontRegular, fontBold;
@@ -410,7 +410,7 @@ public class ShuzaMod {
     }
 
     private static android.graphics.Typeface loadFont(String name, int weight) {
-        String path = "shuzafonts/" + name + ".ttf";
+        String path = "dropfonts/" + name + ".ttf";
         try {
             if (android.os.Build.VERSION.SDK_INT >= 26) {
                 return new android.graphics.Typeface.Builder(ApplicationLoader.applicationContext.getAssets(), path)
@@ -434,7 +434,7 @@ public class ShuzaMod {
             }
             values.put(e.getKey(), e.getValue());
         }
-        root.put("shuzamod_backup", 1);
+        root.put("dropmod_backup", 1);
         root.put("prefs", values);
         if (hasCustomBackground()) {
             byte[] bytes = java.nio.file.Files.readAllBytes(backgroundOriginal().toPath());
@@ -446,7 +446,7 @@ public class ShuzaMod {
     public static boolean importBackup(String json) {
         try {
             org.json.JSONObject root = new org.json.JSONObject(json);
-            if (root.optInt("shuzamod_backup") != 1) {
+            if (root.optInt("dropmod_backup") != 1) {
                 return false;
             }
             org.json.JSONObject values = root.getJSONObject("prefs");
@@ -578,7 +578,7 @@ public class ShuzaMod {
         } catch (Exception e) {
             FileLog.e(e);
         }
-        AndroidUtilities.runOnUIThread(() -> NotificationCenter.getInstance(account).postNotificationName(NotificationCenter.shuzaModMessagesMarked));
+        AndroidUtilities.runOnUIThread(() -> NotificationCenter.getInstance(account).postNotificationName(NotificationCenter.dropModMessagesMarked));
     }
 
     public static void saveEdit(int account, TLRPC.Message oldMessage) {
@@ -657,7 +657,7 @@ public class ShuzaMod {
 
     private static class Store extends SQLiteOpenHelper {
         Store(Context context) {
-            super(context, "shuzamod.db", null, 1);
+            super(context, "dropmod.db", null, 1);
         }
 
         @Override

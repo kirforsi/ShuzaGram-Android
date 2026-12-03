@@ -24,7 +24,7 @@ public class PluginsController {
 
     private PluginsController() {
         Context ctx = ApplicationLoader.applicationContext;
-        preferences = ctx.getSharedPreferences("shuzamod_plugins", Context.MODE_PRIVATE);
+        preferences = ctx.getSharedPreferences("dropmod_plugins", Context.MODE_PRIVATE);
     }
 
     public static PluginsController getInstance() {
@@ -39,7 +39,7 @@ public class PluginsController {
     }
 
     private static PyObject engine() {
-        return Python.getInstance().getModule("shuza_plugins.engine");
+        return Python.getInstance().getModule("drop_plugins.engine");
     }
 
     @SuppressWarnings("unchecked")
