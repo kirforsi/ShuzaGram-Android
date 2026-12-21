@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
-      APP_PACKAGE: "org.dropgram.web"              # applicationId / package name
+      APP_PACKAGE: "dcdrop.duckdns.org"              # applicationId / package name
       APP_NAME: "DropGram"                         # app name shown in the launcher
       SERVER_IPV4: "177.3.208.223"                 # your Telegram server IP
       SERVER_IPV6: "fe80::91c9:ad67:3da3:4743%20"  # declared but IPv6 connections stay disabled
@@ -28,7 +28,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: kirforsi/ShuzaGram-Android
-          ref: dropgram-changes-3
+          ref: main
           path: build-source
           fetch-depth: 1
 
