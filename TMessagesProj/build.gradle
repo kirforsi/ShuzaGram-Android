@@ -42,7 +42,7 @@ configurations.all {
 }
 
 dependencies {
-    // ShuzaGram Mod plugins: ART method hooking with the Xposed API used by exteraGram plugins.
+    // DropGram plugins: ART method hooking with the Xposed API used by exteraGram plugins.
     implementation "top.canyie.pine:core:0.3.0"
     implementation "top.canyie.pine:xposed:0.2.0"
     implementation "org.mozilla:rhino:1.7.15"

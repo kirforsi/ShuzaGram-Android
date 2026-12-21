@@ -1,4 +1,4 @@
-# ShuzaGram Mod
+# DropGram
 
 An Android Telegram client based on the open-source [Telegram for Android](https://github.com/DrKLO/Telegram) sources, with extra features:
 
@@ -21,5 +21,5 @@ Not affiliated with Telegram FZ-LLC or exteraGram. Licensed under **GPL-2.0** (s
 
 ## Plugins
 
-Install `.plugin` files in Settings → ShuzaGram Mod → Plugins. The plugin API mirrors
+Install `.plugin` files in Settings → DropGram → Plugins. The plugin API mirrors
 exteraGram's (`base_plugin`, `client_utils`, `hook_utils`, `ui.settings`, …).

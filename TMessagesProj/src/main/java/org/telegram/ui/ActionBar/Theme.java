@@ -2139,7 +2139,7 @@ public class Theme {
         }
 
         default boolean shouldUseLiquidGlass() {
-            return org.telegram.messenger.ShuzaMod.liquidGlass();
+            return org.telegram.messenger.DropMod.liquidGlass();
         }
 
         default boolean isDark() {
@@ -2158,7 +2158,7 @@ public class Theme {
     }
 
     public static boolean shouldUseLiquidGlass(ResourcesProvider resourcesProvider) {
-        return resourcesProvider != null ? resourcesProvider.shouldUseLiquidGlass() : org.telegram.messenger.ShuzaMod.liquidGlass();
+        return resourcesProvider != null ? resourcesProvider.shouldUseLiquidGlass() : org.telegram.messenger.DropMod.liquidGlass();
     }
 
     private static final Object sync = new Object();
@@ -7822,9 +7822,9 @@ public class Theme {
                 dialogs_nameEncryptedPaint[a].setTypeface(AndroidUtilities.bold());
                 dialogs_messagePaint[a] = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
                 dialogs_messagePrintingPaint[a] = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
-                if (org.telegram.messenger.ShuzaMod.font(false) != null) {
-                    dialogs_messagePaint[a].setTypeface(org.telegram.messenger.ShuzaMod.font(false));
-                    dialogs_messagePrintingPaint[a].setTypeface(org.telegram.messenger.ShuzaMod.font(false));
+                if (org.telegram.messenger.DropMod.font(false) != null) {
+                    dialogs_messagePaint[a].setTypeface(org.telegram.messenger.DropMod.font(false));
+                    dialogs_messagePrintingPaint[a].setTypeface(org.telegram.messenger.DropMod.font(false));
                 }
             }
             dialogs_searchNamePaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
@@ -8006,8 +8006,8 @@ public class Theme {
         synchronized (sync) {
             if (chat_msgTextPaint == null) {
                 chat_msgTextPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
-                if (org.telegram.messenger.ShuzaMod.font(false) != null) {
-                    chat_msgTextPaint.setTypeface(org.telegram.messenger.ShuzaMod.font(false));
+                if (org.telegram.messenger.DropMod.font(false) != null) {
+                    chat_msgTextPaint.setTypeface(org.telegram.messenger.DropMod.font(false));
                 }
                 chat_msgGameTextPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
                 chat_msgTextPaintEmoji = new TextPaint[6];
@@ -8686,7 +8686,7 @@ public class Theme {
         }
         Drawable drawable = wallpaperOverride != null ? wallpaperOverride : currentWallpaper;
         boolean drawServiceGradient = (drawable instanceof MotionBackgroundDrawable || drawable instanceof BitmapDrawable)
-                && (SharedConfig.getDevicePerformanceClass() != SharedConfig.PERFORMANCE_CLASS_LOW || org.telegram.messenger.ShuzaMod.liquidGlass())
+                && (SharedConfig.getDevicePerformanceClass() != SharedConfig.PERFORMANCE_CLASS_LOW || org.telegram.messenger.DropMod.liquidGlass())
                 && LiteMode.isEnabled(LiteMode.FLAG_CHAT_BACKGROUND);
         if (drawServiceGradient) {
             Bitmap newBitmap = null;
@@ -8759,7 +8759,7 @@ public class Theme {
         currentColor = serviceColor;
 
         if (serviceBitmapShader != null && (currentColors.indexOfKey(key_chat_serviceBackground) < 0 || drawable instanceof MotionBackgroundDrawable || drawable instanceof BitmapDrawable)) {
-            float vibrancy = org.telegram.messenger.ShuzaMod.glassVibrancy();
+            float vibrancy = org.telegram.messenger.DropMod.glassVibrancy();
             ColorMatrix colorMatrix = new ColorMatrix();
             if (drawable instanceof MotionBackgroundDrawable) {
                 float intensity = ((MotionBackgroundDrawable) drawable).getIntensity();
@@ -9013,7 +9013,7 @@ public class Theme {
     }
 
     public static int getColor(int key, boolean[] isDefault, boolean ignoreAnimation) {
-        return org.telegram.messenger.ShuzaMod.glassColor(key, getColorRaw(key, isDefault, ignoreAnimation));
+        return org.telegram.messenger.DropMod.glassColor(key, getColorRaw(key, isDefault, ignoreAnimation));
     }
 
     private static int getColorRaw(int key, boolean[] isDefault, boolean ignoreAnimation) {

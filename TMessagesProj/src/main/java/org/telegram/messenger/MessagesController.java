@@ -17858,18 +17858,18 @@ public class MessagesController extends BaseController implements NotificationCe
     // must be run from Utilities.stageQueue
     public void processUpdates(TLRPC.Updates updates, boolean fromQueue) {
         if (org.telegram.messenger.plugins.PluginHost.hasUpdateHooks) {
-            Object shuzaUpd = org.telegram.messenger.plugins.PluginHost.onUpdates(currentAccount, updates);
-            if (shuzaUpd == org.telegram.messenger.plugins.PluginHost.CANCEL) {
+            Object dropUpd = org.telegram.messenger.plugins.PluginHost.onUpdates(currentAccount, updates);
+            if (dropUpd == org.telegram.messenger.plugins.PluginHost.CANCEL) {
                 return;
             }
-            if (shuzaUpd instanceof TLRPC.Updates) {
-                updates = (TLRPC.Updates) shuzaUpd;
+            if (dropUpd instanceof TLRPC.Updates) {
+                updates = (TLRPC.Updates) dropUpd;
             }
         }
-        processUpdatesInternalShuza(updates, fromQueue);
+        processUpdatesInternalDrop(updates, fromQueue);
     }
 
-    private void processUpdatesInternalShuza(final TLRPC.Updates updates, boolean fromQueue) {
+    private void processUpdatesInternalDrop(final TLRPC.Updates updates, boolean fromQueue) {
         if (updates instanceof TLRPC.TL_updates || updates instanceof TLRPC.TL_updatesCombined) {
             boolean hasMessageIdUpdates = false;
             for (int i = 0; i < updates.updates.size(); i++) {
@@ -18849,9 +18849,9 @@ public class MessagesController extends BaseController implements NotificationCe
                 dialogs_read_outbox_max.put(dialogId, Math.max(value, update.max_id));
             } else if (baseUpdate instanceof TL_update.TL_updateDeleteMessages) {
                 TL_update.TL_updateDeleteMessages update = (TL_update.TL_updateDeleteMessages) baseUpdate;
-                ShuzaMod.load();
-                if (ShuzaMod.keepDeleted) {
-                    ShuzaMod.markDeleted(currentAccount, 0, update.messages);
+                DropMod.load();
+                if (DropMod.keepDeleted) {
+                    DropMod.markDeleted(currentAccount, 0, update.messages);
                     continue;
                 }
                 if (deletedMessages == null) {
@@ -19379,9 +19379,9 @@ public class MessagesController extends BaseController implements NotificationCe
                 if (BuildVars.LOGS_ENABLED) {
                     FileLog.d(baseUpdate + " channelId = " + update.channel_id);
                 }
-                ShuzaMod.load();
-                if (ShuzaMod.keepDeleted) {
-                    ShuzaMod.markDeleted(currentAccount, -update.channel_id, update.messages);
+                DropMod.load();
+                if (DropMod.keepDeleted) {
+                    DropMod.markDeleted(currentAccount, -update.channel_id, update.messages);
                     continue;
                 }
                 if (deletedMessages == null) {
@@ -19878,7 +19878,7 @@ public class MessagesController extends BaseController implements NotificationCe
                 for (int a = 0, size2 = messageObjects.size(); a < size2; a++) {
                     messagesRes.messages.add(messageObjects.get(a).messageOwner);
                 }
-                getMessagesStorage().shuzaSaveEditHistory(editingMessages.keyAt(b), messagesRes.messages);
+                getMessagesStorage().dropSaveEditHistory(editingMessages.keyAt(b), messagesRes.messages);
                 getMessagesStorage().putMessages(messagesRes, editingMessages.keyAt(b), -2, 0, false, 0, 0);
             }
             LongSparseArray<ArrayList<MessageObject>> editingMessagesFinal = editingMessages;

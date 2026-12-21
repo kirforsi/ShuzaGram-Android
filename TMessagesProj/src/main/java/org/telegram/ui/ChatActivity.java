@@ -182,7 +182,7 @@ import org.telegram.messenger.R;
 import org.telegram.messenger.SecretChatHelper;
 import org.telegram.messenger.SendMessagesHelper;
 import org.telegram.messenger.SharedConfig;
-import org.telegram.messenger.ShuzaMod;
+import org.telegram.messenger.DropMod;
 import org.telegram.messenger.SvgHelper;
 import org.telegram.messenger.Timer;
 import org.telegram.messenger.TranslateController;
@@ -1259,11 +1259,11 @@ public class ChatActivity extends BaseFragment implements
     public final static int OPTION_SUGGESTION_EDIT_TIME = 112;
     public final static int OPTION_SUGGESTION_EDIT_MESSAGE = 113;
     public final static int OPTION_SUGGESTION_ADD_OFFER = 114;
-    public final static int OPTION_SHUZA_EDIT_HISTORY = 2026;
-    public final static int OPTION_SHUZA_DETAILS = 2027;
-    private final static int OPTION_SHUZA_PLUGIN_BASE = 3000;
-    private final java.util.ArrayList<String> shuzaPluginMenuIds = new java.util.ArrayList<>();
-    private MessageObject shuzaPluginMenuMessage;
+    public final static int OPTION_DROP_EDIT_HISTORY = 2026;
+    public final static int OPTION_DROP_DETAILS = 2027;
+    private final static int OPTION_DROP_PLUGIN_BASE = 3000;
+    private final java.util.ArrayList<String> dropPluginMenuIds = new java.util.ArrayList<>();
+    private MessageObject dropPluginMenuMessage;
 
     public final static int OPTION_VIEW_STATISTICS = 115;
     public final static int OPTION_WELCOME_REVERT = 116;
@@ -2978,7 +2978,7 @@ public class ChatActivity extends BaseFragment implements
             .add(NotificationCenter.didLoadSendAsPeers)
             .add(NotificationCenter.closeChatActivity)
             .add(NotificationCenter.messagesDeleted)
-            .add(NotificationCenter.shuzaModMessagesMarked)
+            .add(NotificationCenter.dropModMessagesMarked)
             .add(NotificationCenter.historyCleared)
             .add(NotificationCenter.messageReceivedByServer)
             .add(NotificationCenter.messageReceivedByAck)
@@ -22391,13 +22391,13 @@ public class ChatActivity extends BaseFragment implements
             if (updated && chatAdapter != null) {
                 chatAdapter.notifyDataSetChanged(false);
             }
-        } else if (id == NotificationCenter.shuzaModMessagesMarked) {
+        } else if (id == NotificationCenter.dropModMessagesMarked) {
             if (chatListView != null) {
                 for (int a = 0, count = chatListView.getChildCount(); a < count; a++) {
                     View child = chatListView.getChildAt(a);
                     if (child instanceof ChatMessageCell) {
                         ChatMessageCell cell = (ChatMessageCell) child;
-                        if (ShuzaMod.isDeleted(currentAccount, cell.getMessageObject())) {
+                        if (DropMod.isDeleted(currentAccount, cell.getMessageObject())) {
                             cell.forceResetMessageObject();
                         }
                     }
@@ -31132,17 +31132,17 @@ public class ChatActivity extends BaseFragment implements
             }
 
             if (message != null && message.messageOwner != null && message.getId() > 0) {
-                items.add(LocaleController.getString(R.string.ShuzaModDetails));
-                options.add(OPTION_SHUZA_DETAILS);
+                items.add(LocaleController.getString(R.string.DropModDetails));
+                options.add(OPTION_DROP_DETAILS);
                 icons.add(R.drawable.msg_info);
             }
-            if (ShuzaMod.hasEdits(currentAccount, message)) {
-                items.add(LocaleController.getString(R.string.ShuzaModEditHistory));
-                options.add(OPTION_SHUZA_EDIT_HISTORY);
+            if (DropMod.hasEdits(currentAccount, message)) {
+                items.add(LocaleController.getString(R.string.DropModEditHistory));
+                options.add(OPTION_DROP_EDIT_HISTORY);
                 icons.add(R.drawable.msg_edit);
             }
-            shuzaPluginMenuIds.clear();
-            shuzaPluginMenuMessage = message;
+            dropPluginMenuIds.clear();
+            dropPluginMenuMessage = message;
             if (message != null) {
                 try {
                     java.util.HashMap<String, Object> ctx = new java.util.HashMap<>();
@@ -31155,9 +31155,9 @@ public class ChatActivity extends BaseFragment implements
                         Object id = mi.get("id");
                         if (t == null || id == null) continue;
                         items.add(t.toString());
-                        options.add(OPTION_SHUZA_PLUGIN_BASE + shuzaPluginMenuIds.size());
+                        options.add(OPTION_DROP_PLUGIN_BASE + dropPluginMenuIds.size());
                         icons.add(R.drawable.msg_settings);
-                        shuzaPluginMenuIds.add(id.toString());
+                        dropPluginMenuIds.add(id.toString());
                     }
                 } catch (Throwable e) {
                     FileLog.e(e);
@@ -33477,71 +33477,71 @@ public class ChatActivity extends BaseFragment implements
         MediaController.saveFile(path, getParentActivity(), messageObject.isVideo() ? 1 : 0, null, null);
     }
 
-    private void showShuzaDetails(MessageObject messageObject) {
+    private void showDropDetails(MessageObject messageObject) {
         if (messageObject == null || messageObject.messageOwner == null || getParentActivity() == null) {
             return;
         }
         TLRPC.Message m = messageObject.messageOwner;
         java.text.SimpleDateFormat full = new java.text.SimpleDateFormat("dd.MM.yyyy HH:mm:ss", java.util.Locale.getDefault());
         StringBuilder text = new StringBuilder();
-        text.append(LocaleController.getString(R.string.ShuzaModDetailsSent)).append(": ").append(full.format(new java.util.Date(m.date * 1000L))).append('\n');
+        text.append(LocaleController.getString(R.string.DropModDetailsSent)).append(": ").append(full.format(new java.util.Date(m.date * 1000L))).append('\n');
         if (m.edit_date != 0) {
-            text.append(LocaleController.getString(R.string.ShuzaModDetailsEdited)).append(": ").append(full.format(new java.util.Date(m.edit_date * 1000L))).append('\n');
+            text.append(LocaleController.getString(R.string.DropModDetailsEdited)).append(": ").append(full.format(new java.util.Date(m.edit_date * 1000L))).append('\n');
         }
         if (m.fwd_from != null && m.fwd_from.date != 0) {
-            text.append(LocaleController.getString(R.string.ShuzaModDetailsForwarded)).append(": ").append(full.format(new java.util.Date(m.fwd_from.date * 1000L))).append('\n');
+            text.append(LocaleController.getString(R.string.DropModDetailsForwarded)).append(": ").append(full.format(new java.util.Date(m.fwd_from.date * 1000L))).append('\n');
         }
-        text.append(LocaleController.getString(R.string.ShuzaModDetailsMessageId)).append(": ").append(m.id).append('\n');
-        text.append(LocaleController.getString(R.string.ShuzaModDetailsChatId)).append(": ").append(messageObject.getDialogId()).append('\n');
+        text.append(LocaleController.getString(R.string.DropModDetailsMessageId)).append(": ").append(m.id).append('\n');
+        text.append(LocaleController.getString(R.string.DropModDetailsChatId)).append(": ").append(messageObject.getDialogId()).append('\n');
         long fromId = messageObject.getFromChatId();
         if (fromId != 0) {
-            text.append(LocaleController.getString(R.string.ShuzaModDetailsSenderId)).append(": ").append(fromId).append('\n');
+            text.append(LocaleController.getString(R.string.DropModDetailsSenderId)).append(": ").append(fromId).append('\n');
         }
         TLRPC.Document document = messageObject.getDocument();
         if (document != null) {
             String name = FileLoader.getDocumentFileName(document);
             if (!TextUtils.isEmpty(name)) {
-                text.append(LocaleController.getString(R.string.ShuzaModDetailsFile)).append(": ").append(name).append('\n');
+                text.append(LocaleController.getString(R.string.DropModDetailsFile)).append(": ").append(name).append('\n');
             }
-            text.append(LocaleController.getString(R.string.ShuzaModDetailsSize)).append(": ").append(AndroidUtilities.formatFileSize(document.size)).append('\n');
+            text.append(LocaleController.getString(R.string.DropModDetailsSize)).append(": ").append(AndroidUtilities.formatFileSize(document.size)).append('\n');
             text.append("DC: ").append(document.dc_id).append('\n');
         } else if (m.media instanceof TLRPC.TL_messageMediaPhoto && m.media.photo != null) {
             text.append("DC: ").append(m.media.photo.dc_id).append('\n');
         }
         String details = text.toString().trim();
         AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), themeDelegate);
-        builder.setTitle(LocaleController.getString(R.string.ShuzaModDetails));
+        builder.setTitle(LocaleController.getString(R.string.DropModDetails));
         builder.setMessage(details);
         builder.setPositiveButton(LocaleController.getString(R.string.OK), null);
         builder.setNeutralButton(LocaleController.getString(R.string.Copy), (d, w) -> AndroidUtilities.addToClipboard(details));
         showDialog(builder.create());
     }
 
-    private void showShuzaEditHistory(MessageObject messageObject) {
+    private void showDropEditHistory(MessageObject messageObject) {
         if (messageObject == null || getParentActivity() == null) {
             return;
         }
-        java.util.ArrayList<ShuzaMod.Edit> edits = ShuzaMod.getEdits(currentAccount, messageObject);
+        java.util.ArrayList<DropMod.Edit> edits = DropMod.getEdits(currentAccount, messageObject);
         StringBuilder text = new StringBuilder();
-        for (ShuzaMod.Edit edit : edits) {
+        for (DropMod.Edit edit : edits) {
             text.append(LocaleController.formatDateAudio(edit.date, false)).append('\n').append(edit.text).append("\n\n");
         }
-        text.append(LocaleController.getString(R.string.ShuzaModEditCurrent)).append('\n').append(messageObject.messageOwner.message);
+        text.append(LocaleController.getString(R.string.DropModEditCurrent)).append('\n').append(messageObject.messageOwner.message);
         AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), themeDelegate);
-        builder.setTitle(LocaleController.getString(R.string.ShuzaModEditHistory));
+        builder.setTitle(LocaleController.getString(R.string.DropModEditHistory));
         builder.setMessage(text.toString());
         builder.setPositiveButton(LocaleController.getString(R.string.OK), null);
         showDialog(builder.create());
     }
 
     private void processSelectedOption(int option) {
-        if (option >= OPTION_SHUZA_PLUGIN_BASE && option < OPTION_SHUZA_PLUGIN_BASE + shuzaPluginMenuIds.size()) {
+        if (option >= OPTION_DROP_PLUGIN_BASE && option < OPTION_DROP_PLUGIN_BASE + dropPluginMenuIds.size()) {
             try {
                 java.util.HashMap<String, Object> ctx = new java.util.HashMap<>();
                 ctx.put("account", currentAccount);
                 ctx.put("dialog_id", dialog_id);
-                if (shuzaPluginMenuMessage != null) ctx.put("message_id", shuzaPluginMenuMessage.getId());
-                org.telegram.messenger.plugins.PluginHost.menuClick(shuzaPluginMenuIds.get(option - OPTION_SHUZA_PLUGIN_BASE), ctx);
+                if (dropPluginMenuMessage != null) ctx.put("message_id", dropPluginMenuMessage.getId());
+                org.telegram.messenger.plugins.PluginHost.menuClick(dropPluginMenuIds.get(option - OPTION_DROP_PLUGIN_BASE), ctx);
             } catch (Throwable e) {
                 FileLog.e(e);
             }
@@ -33613,12 +33613,12 @@ public class ChatActivity extends BaseFragment implements
                 presentFragment(fragment);
                 break;
             }
-            case OPTION_SHUZA_DETAILS: {
-                showShuzaDetails(selectedObject);
+            case OPTION_DROP_DETAILS: {
+                showDropDetails(selectedObject);
                 break;
             }
-            case OPTION_SHUZA_EDIT_HISTORY: {
-                showShuzaEditHistory(selectedObject);
+            case OPTION_DROP_EDIT_HISTORY: {
+                showDropEditHistory(selectedObject);
                 break;
             }
             case OPTION_COPY: {
@@ -43932,7 +43932,7 @@ public class ChatActivity extends BaseFragment implements
             if (parentThemeDelegate != null) {
                 return parentThemeDelegate.shouldUseLiquidGlass();
             }
-            if (!org.telegram.messenger.ShuzaMod.liquidGlass()) {
+            if (!org.telegram.messenger.DropMod.liquidGlass()) {
                 return false;
             }
             if (chatTheme != null && !chatTheme.showAsDefaultStub) {
@@ -44179,7 +44179,7 @@ public class ChatActivity extends BaseFragment implements
                 backgroundDrawable = ((ChatBackgroundDrawable) backgroundDrawable).getDrawable(false);
             }
             drawServiceGradient = (backgroundDrawable instanceof MotionBackgroundDrawable || backgroundDrawable instanceof BitmapDrawable)
-                    && (SharedConfig.getDevicePerformanceClass() != SharedConfig.PERFORMANCE_CLASS_LOW || org.telegram.messenger.ShuzaMod.liquidGlass());
+                    && (SharedConfig.getDevicePerformanceClass() != SharedConfig.PERFORMANCE_CLASS_LOW || org.telegram.messenger.DropMod.liquidGlass());
             final boolean forceRecolorServiceMessages = isGiftTheme() && isDark;
 
             drawSelectedGradient = drawServiceGradient;
@@ -44256,7 +44256,7 @@ public class ChatActivity extends BaseFragment implements
                     darkenPaint.setColor(0);
                 }
                 if (drawServiceGradient) {
-                    float vibrancy = org.telegram.messenger.ShuzaMod.glassVibrancy();
+                    float vibrancy = org.telegram.messenger.DropMod.glassVibrancy();
                     ColorMatrix colorMatrix = new ColorMatrix();
                     if (backgroundDrawable instanceof MotionBackgroundDrawable) {
                         float intensity = ((MotionBackgroundDrawable) backgroundDrawable).getIntensity();

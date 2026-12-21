@@ -385,8 +385,8 @@ public class NotificationCenter {
     public static final int webBrowserSettingsUpdate = totalEvents++;
     public static final int communityPendingRequestsUpdate = totalEvents++;
     public static final int communitySwitchedCollapsed = totalEvents++;
-    public static final int shuzaModMessagesMarked = totalEvents++;
-    public static final int shuzaModCoupleUpdated = totalEvents++;
+    public static final int dropModMessagesMarked = totalEvents++;
+    public static final int dropModCoupleUpdated = totalEvents++;
 
     public static boolean alreadyLogged;
 

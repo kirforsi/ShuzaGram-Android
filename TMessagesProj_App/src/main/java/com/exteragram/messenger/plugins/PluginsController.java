@@ -13,7 +13,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-// exteraGram-compatible facade over the ShuzaGram Mod Python plugin engine.
+// exteraGram-compatible facade over the DropGram Python plugin engine.
 // Plugins reflect on this class by name, so the public surface must stay stable.
 public class PluginsController {
 
@@ -24,7 +24,7 @@ public class PluginsController {
 
     private PluginsController() {
         Context ctx = ApplicationLoader.applicationContext;
-        preferences = ctx.getSharedPreferences("shuzamod_plugins", Context.MODE_PRIVATE);
+        preferences = ctx.getSharedPreferences("dropmod_plugins", Context.MODE_PRIVATE);
     }
 
     public static PluginsController getInstance() {
@@ -39,7 +39,7 @@ public class PluginsController {
     }
 
     private static PyObject engine() {
-        return Python.getInstance().getModule("shuza_plugins.engine");
+        return Python.getInstance().getModule("drop_plugins.engine");
     }
 
     @SuppressWarnings("unchecked")

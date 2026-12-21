@@ -21,7 +21,7 @@ public class PluginsActivity extends org.telegram.ui.Components.UniversalFragmen
 
     @Override
     protected CharSequence getTitle() {
-        return LocaleController.getString(R.string.ShuzaModPluginsTitle);
+        return LocaleController.getString(R.string.DropModPluginsTitle);
     }
 
     @Override
@@ -33,7 +33,7 @@ public class PluginsActivity extends org.telegram.ui.Components.UniversalFragmen
     @Override
     protected void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
         shown.clear();
-        items.add(UItem.asHeader(LocaleController.getString(R.string.ShuzaModPluginsTitle)));
+        items.add(UItem.asHeader(LocaleController.getString(R.string.DropModPluginsTitle)));
         PluginsController controller = PluginsController.getInstance();
         controller.refresh();
         int index = 0;
@@ -45,9 +45,9 @@ public class PluginsActivity extends org.telegram.ui.Components.UniversalFragmen
             index++;
         }
         if (shown.isEmpty()) {
-            items.add(UItem.asShadow(LocaleController.getString(R.string.ShuzaModPluginsEmpty)));
+            items.add(UItem.asShadow(LocaleController.getString(R.string.DropModPluginsEmpty)));
         } else {
-            items.add(UItem.asShadow(LocaleController.getString(R.string.ShuzaModPluginsHint)));
+            items.add(UItem.asShadow(LocaleController.getString(R.string.DropModPluginsHint)));
         }
     }
 
@@ -66,8 +66,8 @@ public class PluginsActivity extends org.telegram.ui.Components.UniversalFragmen
         AlertDialog.Builder b = new AlertDialog.Builder(getParentActivity());
         b.setTitle(w.name == null ? w.id : w.name);
         b.setItems(new CharSequence[]{
-                LocaleController.getString(R.string.ShuzaModPluginSettings),
-                LocaleController.getString(R.string.ShuzaModPluginUninstall)
+                LocaleController.getString(R.string.DropModPluginSettings),
+                LocaleController.getString(R.string.DropModPluginUninstall)
         }, (dialog, which) -> {
             if (which == 0) {
                 presentFragment(new PluginSettingsActivity(w));

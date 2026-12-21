@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
-      APP_PACKAGE: "org.dropgram.web"              # applicationId / package name
+      APP_PACKAGE: "dcdrop.duckdns.org"              # applicationId / package name
       APP_NAME: "DropGram"                         # app name shown in the launcher
       SERVER_IPV4: "177.3.208.223"                 # your Telegram server IP
       SERVER_IPV6: "fe80::91c9:ad67:3da3:4743%20"  # declared but IPv6 connections stay disabled
@@ -24,7 +24,7 @@ jobs:
       # key" on connect, set this to the value your server actually sends.
       RSA_FINGERPRINT: "0x7c28094efda11350"
     steps:
-      - name: Checkout ShuzaGram source
+      - name: Checkout DropGram source
         uses: actions/checkout@v4
         with:
           repository: /kirforsi/ShuzaGram-Android
@@ -53,7 +53,7 @@ jobs:
                   subprocess.run(["git", "clone", "--depth", "1", url, path], check=True)
               if path == "TMessagesProj/jni/tgcalls":
                   # Pin the last tgcalls revision that contains every source
-                  # referenced by this ShuzaGram revision's VoIP CMakeLists.
+                  # referenced by this DropGram revision's VoIP CMakeLists.
                   tgcalls_commit = "5f1c70c59003f41f9f579277cb5a7d61061a0de7"
                   subprocess.run(["git", "-C", path, "fetch", "--depth", "1", "origin", tgcalls_commit], check=True)
                   subprocess.run(["git", "-C", path, "checkout", "--detach", "FETCH_HEAD"], check=True)

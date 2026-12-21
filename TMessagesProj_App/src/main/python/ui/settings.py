@@ -122,7 +122,7 @@ class Custom(_Item):
         self.link_alias = link_alias
 
 
-# ShuzaGram extras -------------------------------------------------------------
+# DropGram extras -------------------------------------------------------------
 
 class Slider(_Item):
     type = "slider"

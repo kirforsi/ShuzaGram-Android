@@ -34,12 +34,12 @@ public class LauncherIconController {
     }
 
     public enum LauncherIcon {
-        DEFAULT("DefaultIcon", R.drawable.shuzagram_icon_background, R.mipmap.shuzagram_foreground, R.string.AppIconDefault),
-        VINTAGE("VintageIcon", R.drawable.shuzaicon_6_bg, R.mipmap.shuzaicon_6_fg, R.string.ShuzaModIconGold),
-        AQUA("AquaIcon", R.drawable.shuzaicon_4_bg, R.mipmap.shuzaicon_4_fg, R.string.ShuzaModIconAqua),
-        PREMIUM("PremiumIcon", R.drawable.shuzaicon_3_bg, R.mipmap.shuzaicon_3_fg, R.string.ShuzaModIconSunset),
-        TURBO("TurboIcon", R.drawable.shuzaicon_5_bg, R.mipmap.shuzaicon_5_fg, R.string.ShuzaModIconRuby),
-        NOX("NoxIcon", R.drawable.shuzaicon_2_bg, R.mipmap.shuzaicon_2_fg, R.string.ShuzaModIconNight);
+        DEFAULT("DefaultIcon", R.drawable.dropgram_icon_background, R.mipmap.dropgram_foreground, R.string.AppIconDefault),
+        VINTAGE("VintageIcon", R.drawable.dropicon_6_bg, R.mipmap.dropicon_6_fg, R.string.DropModIconGold),
+        AQUA("AquaIcon", R.drawable.dropicon_4_bg, R.mipmap.dropicon_4_fg, R.string.DropModIconAqua),
+        PREMIUM("PremiumIcon", R.drawable.dropicon_3_bg, R.mipmap.dropicon_3_fg, R.string.DropModIconSunset),
+        TURBO("TurboIcon", R.drawable.dropicon_5_bg, R.mipmap.dropicon_5_fg, R.string.DropModIconRuby),
+        NOX("NoxIcon", R.drawable.dropicon_2_bg, R.mipmap.dropicon_2_fg, R.string.DropModIconNight);
 
         public final String key;
         public final int background;

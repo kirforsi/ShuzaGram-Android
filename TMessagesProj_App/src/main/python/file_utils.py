@@ -12,7 +12,7 @@ def _ctx():
 
 
 def get_plugins_dir():
-    from shuza_plugins import engine
+    from drop_plugins import engine
     return engine.plugins_dir()
 
 

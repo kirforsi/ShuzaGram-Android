@@ -58,7 +58,7 @@
 # Use -keep to explicitly keep any other classes shrinking would remove
 #-dontoptimize
 #-dontobfuscate
-# ShuzaGram Mod plugins: exteraGram-style plugins find Telegram classes, fields
+# DropGram plugins: exteraGram-style plugins find Telegram classes, fields
 # and methods by their real names through reflection, so nothing may be renamed
 # or stripped from the app's own code.
 -dontobfuscate

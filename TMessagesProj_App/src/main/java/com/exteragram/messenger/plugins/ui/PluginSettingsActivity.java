@@ -37,7 +37,7 @@ public class PluginSettingsActivity extends org.telegram.ui.Components.Universal
     }
 
     private static PyObject engine() {
-        return Python.getInstance().getModule("shuza_plugins.engine");
+        return Python.getInstance().getModule("drop_plugins.engine");
     }
 
     private static String str(Map<String, Object> m, String key, String def) {
@@ -52,7 +52,7 @@ public class PluginSettingsActivity extends org.telegram.ui.Components.Universal
 
     @Override
     protected CharSequence getTitle() {
-        return title == null || title.isEmpty() ? LocaleController.getString(R.string.ShuzaModTitle) : title;
+        return title == null || title.isEmpty() ? LocaleController.getString(R.string.DropModTitle) : title;
     }
 
     @Override
