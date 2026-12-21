@@ -27,7 +27,7 @@ jobs:
       - name: Checkout DropGram source
         uses: actions/checkout@v4
         with:
-          repository: kirforsi/ShuzaGram-Android
+          repository: /kirforsi/ShuzaGram-Android
           ref: main
           path: build-source
           fetch-depth: 1
